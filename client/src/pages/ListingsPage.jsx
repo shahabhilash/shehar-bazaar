@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import ListingGrid from '../components/ListingGrid.jsx';
@@ -9,6 +9,7 @@ import NotFoundPage from './NotFoundPage.jsx';
 
 export default function ListingsPage() {
   const { category, city } = useParams();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const subcategory = searchParams.get('subcategory') || '';
@@ -22,6 +23,7 @@ export default function ListingsPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [categories, setCategories] = useState([]);
+  const [cities, setCities] = useState([]);
   const [listings, setListings] = useState([]);
   const [meta, setMeta] = useState({ city: null, category: null, subcategory: null });
   const [total, setTotal] = useState(0);
@@ -38,9 +40,11 @@ export default function ListingsPage() {
   }, [minPriceParam, maxPriceParam]);
 
   useEffect(() => {
-    api
-      .get('/api/categories')
-      .then((res) => setCategories(res.data || []))
+    Promise.all([api.get('/api/categories'), api.get('/api/locations/cities')])
+      .then(([catRes, cityRes]) => {
+        setCategories(catRes.data || []);
+        setCities(cityRes.data || []);
+      })
       .catch(() => {});
   }, []);
 
@@ -189,6 +193,14 @@ export default function ListingsPage() {
     breadcrumbs.push({ label: subName });
   }
 
+  function handleCitySwitch(nextCity) {
+    if (!nextCity) {
+      navigate(category ? `/category/${category}` : '/');
+      return;
+    }
+    navigate(category ? `/city/${nextCity}/${category}` : `/city/${nextCity}`);
+  }
+
   const hasActiveFilters = Boolean(
     subcategory || minPriceParam || maxPriceParam || sort !== 'newest'
   );
@@ -225,6 +237,40 @@ export default function ListingsPage() {
           {hasActiveFilters && <span className="w-2 h-2 rounded-full bg-teal-600" />}
         </button>
       </div>
+
+      {categories.length > 0 && (
+        <div className="mb-5 flex items-center gap-2 overflow-x-auto pb-1">
+          {city && (
+            <Link
+              to={`/city/${city}`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${
+                !category
+                  ? 'bg-teal-600 text-white border-teal-600'
+                  : 'bg-white text-slate-600 border-slate-200 hover:border-teal-300 hover:text-teal-700'
+              }`}
+            >
+              All in {cityName}
+            </Link>
+          )}
+          {categories.map((cat) => {
+            const target = city ? `/city/${city}/${cat.slug}` : `/category/${cat.slug}`;
+            const active = category === cat.slug;
+            return (
+              <Link
+                key={cat.id}
+                to={target}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${
+                  active
+                    ? 'bg-teal-600 text-white border-teal-600'
+                    : 'bg-white text-slate-600 border-slate-200 hover:border-teal-300 hover:text-teal-700'
+                }`}
+              >
+                {cat.name}
+              </Link>
+            );
+          })}
+        </div>
+      )}
 
       <div
         className={`${
@@ -313,20 +359,41 @@ export default function ListingsPage() {
             </div>
           </form>
 
-          <div className="sm:w-48">
-            <label htmlFor="sort-select" className="block text-xs font-semibold text-slate-600 mb-1">
-              Sort by
-            </label>
-            <select
-              id="sort-select"
-              value={sort}
-              onChange={(e) => updateParams({ sort: e.target.value })}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
-            >
-              <option value="newest">Newest first</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-            </select>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:w-80">
+            <div>
+              <label htmlFor="city-switch" className="block text-xs font-semibold text-slate-600 mb-1">
+                City
+              </label>
+              <select
+                id="city-switch"
+                value={city || ''}
+                onChange={(e) => handleCitySwitch(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+              >
+                <option value="">{category ? 'All cities' : 'Choose city...'}</option>
+                {cities.map((c) => (
+                  <option key={c.id} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="sort-select" className="block text-xs font-semibold text-slate-600 mb-1">
+                Sort by
+              </label>
+              <select
+                id="sort-select"
+                value={sort}
+                onChange={(e) => updateParams({ sort: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+              >
+                <option value="newest">Newest first</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>

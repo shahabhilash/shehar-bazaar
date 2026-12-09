@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import CascadingSelect from '../components/CascadingSelect.jsx';
@@ -156,7 +157,11 @@ export default function PostPage() {
   }
 
   return (
-    <div className="animate-fade-up max-w-2xl mx-auto bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-sm">
+    <>
+      <Helmet>
+        <title>Post an Ad | Shehar Bazaar</title>
+      </Helmet>
+      <div className="animate-fade-up max-w-2xl mx-auto bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-sm">
       <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Post an Ad</h1>
       <p className="mt-1 text-sm text-slate-600">
         List a product or service in your city on Shehar Bazaar.
@@ -351,5 +356,6 @@ export default function PostPage() {
         </button>
       </form>
     </div>
+    </>
   );
 }
