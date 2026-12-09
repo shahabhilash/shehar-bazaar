@@ -1,63 +1,27 @@
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import HomePage from './pages/HomePage.jsx';
+import ListingsPage from './pages/ListingsPage.jsx';
+import ListingDetailPage from './pages/ListingDetailPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import PostPage from './pages/PostPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route
-          path="/"
-          element={
-            <PlaceholderPage
-              title="Shehar Bazaar"
-              description="Home marketplace feed coming next."
-            />
-          }
-        />
+        <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
-        <Route
-          path="/category/:categorySlug"
-          element={
-            <PlaceholderPage
-              title="Category Listings"
-              description="Browse listings by category."
-            />
-          }
-        />
-        <Route
-          path="/city/:citySlug"
-          element={
-            <PlaceholderPage
-              title="City Listings"
-              description="Browse listings in your city."
-            />
-          }
-        />
-        <Route
-          path="/city/:citySlug/:categorySlug"
-          element={
-            <PlaceholderPage
-              title="City & Category Listings"
-              description="Browse category listings filtered by city."
-            />
-          }
-        />
-        <Route
-          path="/listing/:slug"
-          element={
-            <PlaceholderPage
-              title="Listing Details"
-              description="Single listing details page."
-            />
-          }
-        />
+        <Route path="/category/:category" element={<ListingsPage />} />
+        <Route path="/city/:city" element={<ListingsPage />} />
+        <Route path="/city/:city/:category" element={<ListingsPage />} />
+        <Route path="/listing/:slug" element={<ListingDetailPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route path="/post" element={<PostPage />} />
@@ -81,15 +45,7 @@ export default function App() {
           />
         </Route>
 
-        <Route
-          path="*"
-          element={
-            <PlaceholderPage
-              title="Page Not Found"
-              description="The page you are looking for does not exist."
-            />
-          }
-        />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
