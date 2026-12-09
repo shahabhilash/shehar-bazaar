@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import { formatINR } from '../lib/format.js';
 import CascadingSelect from '../components/CascadingSelect.jsx';
 
 function isValidHttpUrl(value) {
@@ -27,9 +28,98 @@ export default function PostPage() {
   const [catValues, setCatValues] = useState({ category: '', subcategory: '' });
   const [imageUrls, setImageUrls] = useState(['']);
 
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiNotice, setAiNotice] = useState('');
+  const [priceHint, setPriceHint] = useState(null);
+
   const [fieldErrors, setFieldErrors] = useState({});
   const [apiError, setApiError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!catValues.subcategory) {
+      setPriceHint(null);
+      return;
+    }
+
+    let active = true;
+    api
+      .get('/api/ai/price-hint', {
+        params: {
+          subcategory_id: catValues.subcategory,
+          city_id: locObjects.city?.id || undefined,
+        },
+      })
+      .then((res) => {
+        if (active) setPriceHint(res.data);
+      })
+      .catch(() => {
+        if (active) setPriceHint(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [catValues.subcategory, locObjects.city?.id]);
+
+  async function handleAiSuggest() {
+    const prompt = aiPrompt.trim();
+    if (prompt.length < 3) {
+      setAiNotice('Type a few words first (e.g., "2021 Royal Enfield Classic 350 18k km Vijay Nagar").');
+      return;
+    }
+
+    setAiLoading(true);
+    setAiNotice('');
+    setApiError('');
+
+    try {
+      const { data } = await api.post('/api/ai/suggest', { prompt });
+      setType(data.type || 'product');
+      setTitle(data.title || '');
+      setDescription(data.description || '');
+      if (data.suggestedPrice) {
+        setPrice(String(data.suggestedPrice));
+      }
+      if (data.category_id && data.subcategory_id) {
+        setCatValues({ category: data.category_id, subcategory: data.subcategory_id });
+      }
+      if (data.stateSlug) {
+        setLocValues({
+          state: data.stateSlug,
+          city: data.citySlug || '',
+          area: data.areaSlug || '',
+        });
+        // Resolve IDs for pre-filled location so submit works without re-toggling
+        const statesRes = await api.get('/api/locations/states');
+        const stObj = (statesRes.data || []).find((s) => s.slug === data.stateSlug) || null;
+        let ctObj = null;
+        let arObj = null;
+        if (stObj && data.citySlug) {
+          const citiesRes = await api.get('/api/locations/cities', {
+            params: { state: stObj.slug },
+          });
+          ctObj = (citiesRes.data || []).find((c) => c.slug === data.citySlug) || null;
+        }
+        if (ctObj && data.areaSlug) {
+          const areasRes = await api.get('/api/locations/areas', {
+            params: { city: ctObj.slug },
+          });
+          arObj = (areasRes.data || []).find((a) => a.slug === data.areaSlug) || null;
+        }
+        setLocObjects({ state: stObj, city: ctObj, area: arObj });
+      }
+      setFieldErrors({});
+      setAiNotice(
+        `Auto-filled via ${data.source === 'gemini' ? 'Gemini AI' : 'Smart Parser'}. Review details and add photos below!`
+      );
+    } catch (err) {
+      setAiNotice(err.response?.data?.error || 'Could not auto-fill from that note.');
+    } finally {
+      setAiLoading(false);
+    }
+  }
 
   const locationLevels = useMemo(
     () => [
@@ -173,6 +263,33 @@ export default function PostPage() {
         </div>
       )}
 
+      <div className="mt-5 p-4 rounded-2xl bg-gradient-to-r from-teal-50 to-emerald-50 border border-teal-200/80">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="text-xs font-bold uppercase tracking-wide text-teal-800">
+            AI Quick-Fill
+          </span>
+          <span className="text-[11px] text-teal-700">Auto-fills title, category &amp; price</span>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <input
+            type="text"
+            value={aiPrompt}
+            onChange={(e) => setAiPrompt(e.target.value)}
+            placeholder='e.g. "2021 Royal Enfield Classic 350 18k km Vijay Nagar"'
+            className="flex-1 rounded-xl border border-teal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+          <button
+            type="button"
+            disabled={aiLoading}
+            onClick={handleAiSuggest}
+            className="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-semibold hover:bg-teal-800 disabled:opacity-50 active:scale-95 transition-all cursor-pointer shrink-0"
+          >
+            {aiLoading ? 'Filling...' : 'Auto-Fill Form'}
+          </button>
+        </div>
+        {aiNotice && <p className="mt-2 text-xs font-medium text-teal-800">{aiNotice}</p>}
+      </div>
+
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-6">
         <input type="hidden" name="country" value="india" />
 
@@ -243,6 +360,23 @@ export default function PostPage() {
             )}
           </div>
         </div>
+
+        {priceHint?.sampleCount >= 3 && priceHint.median && (
+          <div className="-mt-3 text-xs flex flex-wrap items-center gap-2">
+            <span className="text-slate-500">
+              Suggested market range:{' '}
+              <strong className="text-slate-700">
+                {formatINR(priceHint.p25)} &ndash; {formatINR(priceHint.p75)}
+              </strong>{' '}
+              (median {formatINR(priceHint.median)})
+            </span>
+            {price !== '' && Number(price) > 0 && Number(price) < priceHint.median * 0.35 && (
+              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">
+                Price is &gt;65% below avg — may show buyer caution
+              </span>
+            )}
+          </div>
+        )}
 
         <div>
           <label htmlFor="post-detail" className="block text-sm font-medium text-slate-700 mb-1">

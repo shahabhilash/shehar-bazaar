@@ -62,6 +62,16 @@ function ListingCard({ item, index }) {
             Service
           </span>
         )}
+        {item.deal?.tier === 'great_deal' && (
+          <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-emerald-600/90 backdrop-blur-xs text-white text-[10px] font-bold tracking-wide shadow-xs">
+            Great Deal
+          </span>
+        )}
+        {item.deal?.tier === 'suspiciously_low' && (
+          <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-amber-500/95 backdrop-blur-xs text-slate-950 text-[10px] font-bold tracking-wide shadow-xs">
+            Verify Price
+          </span>
+        )}
         <FavoriteButton listing={item} className="absolute top-2 right-2" />
       </div>
 

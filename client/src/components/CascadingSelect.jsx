@@ -42,6 +42,44 @@ export default function CascadingSelect({
     };
   }, []);
 
+  // Sync externally updated parent values (e.g., AI Quick-Fill) into child options.
+  useEffect(() => {
+    levels.forEach((level, idx) => {
+      const nextLevel = levels[idx + 1];
+      if (!nextLevel) return;
+
+      const parentVal = values[level.name];
+      if (!parentVal) return;
+
+      const valueKey = level.valueKey || 'id';
+      const parentOpts = optionsByLevel[idx] || [];
+      const parentObj =
+        parentOpts.find((opt) => String(opt[valueKey]) === String(parentVal)) || null;
+      if (!parentObj) return;
+
+      if (selectedByLevel[idx]?.[valueKey] === parentObj[valueKey]) return;
+
+      setSelectedByLevel((prev) => prev.map((v, i) => (i === idx ? parentObj : v)));
+
+      if (nextLevel.getOptions) {
+        const derived = nextLevel.getOptions(parentVal, parentObj) || [];
+        setOptionsByLevel((prev) => prev.map((opts, i) => (i === idx + 1 ? derived : opts)));
+      } else if (nextLevel.loadOptions) {
+        const token = (requestTokens.current[idx + 1] += 1);
+        nextLevel
+          .loadOptions(parentVal, parentObj)
+          .then((fetched) => {
+            if (requestTokens.current[idx + 1] === token) {
+              setOptionsByLevel((prev) =>
+                prev.map((opts, i) => (i === idx + 1 ? fetched || [] : opts))
+              );
+            }
+          })
+          .catch(() => {});
+      }
+    });
+  }, [values, optionsByLevel]);
+
   async function handleSelectChange(levelIndex, nextValue) {
     const level = levels[levelIndex];
     const valueKey = level.valueKey || 'id';
