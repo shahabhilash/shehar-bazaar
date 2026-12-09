@@ -34,16 +34,13 @@ const DEMO_EMAILS = [
   'seller5@demo.com',
 ];
 
-// Each entry guarantees >= 3 listings for that city + category combo.
-const CITIES_TO_DEMO = [
-  { city: 'indore', category: 'vehicles' },
-  { city: 'indore', category: 'electronics' },
-  { city: 'indore', category: 'furniture' },
-  { city: 'bhopal', category: 'vehicles' },
-  { city: 'bhopal', category: 'electronics' },
-  { city: 'mumbai', category: 'vehicles' },
-  { city: 'bengaluru', category: 'electronics' },
-];
+// Demo-city quotas: minimum total listings per city and minimum per subcategory in that city.
+const DEMO_CITIES = {
+  indore: { minTotal: 30, minPerSubcategory: 3 },
+  bhopal: { minTotal: 12, minPerSubcategory: 2 },
+  mumbai: { minTotal: 10, minPerSubcategory: 2 },
+  bengaluru: { minTotal: 10, minPerSubcategory: 2 },
+};
 
 const BATCH_SIZE = 50;
 
@@ -52,7 +49,7 @@ function pickRandom(arr) {
 }
 
 function slugify(text) {
-  return String(text)
+  return String(text || '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
@@ -68,11 +65,6 @@ function makeUniqueSlug(title, usedSlugs) {
   } while (usedSlugs.has(slug));
   usedSlugs.add(slug);
   return slug;
-}
-
-function randomRecentIso(days = 30) {
-  const offsetMs = Math.floor(Math.random() * days * 24 * 60 * 60 * 1000);
-  return new Date(Date.now() - offsetMs).toISOString();
 }
 
 async function readJson(filePath) {
@@ -149,7 +141,6 @@ async function seedLocations() {
 
 async function seedCategories() {
   const catData = await readJson(path.join(ROOT_DIR, 'data', 'categories.json'));
-  const categoryBySlug = new Map();
   const subcategoryBySlug = new Map();
 
   for (const catInput of catData) {
@@ -162,7 +153,6 @@ async function seedCategories() {
       .select('id, name, slug')
       .single();
     if (catErr) throw catErr;
-    categoryBySlug.set(cat.slug, cat);
 
     const subRows = catInput.subcategories.map((sub) => ({
       parent_id: cat.id,
@@ -185,9 +175,9 @@ async function seedCategories() {
   }
 
   console.log(
-    `Categories upserted: ${categoryBySlug.size} categories, ${subcategoryBySlug.size} subcategories`
+    `Categories upserted: ${catData.length} categories, ${subcategoryBySlug.size} subcategories`
   );
-  return { categoryBySlug, subcategoryBySlug };
+  return subcategoryBySlug;
 }
 
 async function ensureDemoUsers() {
@@ -227,233 +217,146 @@ async function ensureDemoUsers() {
   return userIds;
 }
 
-function resolveSubcategoryFromHint(hint, subcategoryBySlug) {
-  if (!hint) return null;
-  const normalized = slugify(hint);
-  if (subcategoryBySlug.has(normalized)) {
-    return subcategoryBySlug.get(normalized);
+function pickAreaForCity(city, areaSlug, areaHint) {
+  if (areaSlug) {
+    const bySlug = city.areas.find((a) => a.slug === areaSlug);
+    if (bySlug) return bySlug;
   }
-  for (const [slug, sub] of subcategoryBySlug.entries()) {
-    if (normalized.includes(slug)) return sub;
-  }
-  return null;
-}
-
-async function loadGeneratedListings(subcategoryBySlug) {
-  const genDir = path.join(ROOT_DIR, 'data', 'generated');
-  let files = [];
-  try {
-    files = (await fs.readdir(genDir)).filter((f) => f.endsWith('.json'));
-  } catch (err) {
-    if (err.code === 'ENOENT') {
-      console.log('No data/generated/ folder found, skipping generated listings.');
-      return [];
-    }
-    throw err;
-  }
-
-  const items = [];
-  let imageSeed = 1000;
-
-  for (const file of files) {
-    const parsed = await readJson(path.join(genDir, file));
-    const list = Array.isArray(parsed) ? parsed : parsed.items || parsed.listings || [];
-    const fileSubHint = path.basename(file, '.json');
-
-    for (const entry of list) {
-      const sub =
-        resolveSubcategoryFromHint(entry.subcategorySlug || entry.subcategory, subcategoryBySlug) ||
-        resolveSubcategoryFromHint(parsed.subcategorySlug || parsed.subcategory, subcategoryBySlug) ||
-        resolveSubcategoryFromHint(fileSubHint, subcategoryBySlug);
-
-      if (!sub) {
-        console.warn(`Skipping generated item "${entry.title}" in ${file}: unknown subcategory`);
-        continue;
-      }
-
-      imageSeed += 1;
-      items.push({
-        type: entry.type === 'service' ? 'service' : 'product',
-        title: entry.title,
-        description: entry.description,
-        price: Number(entry.price),
-        areaHint: entry.areaHint || null,
-        categoryId: sub.parent_id,
-        categorySlug: sub.parentSlug,
-        subcategoryId: sub.id,
-        images: [`https://picsum.photos/seed/${imageSeed}/400/300`],
-      });
-    }
-  }
-
-  console.log(`Loaded ${items.length} generated listings from ${files.length} file(s)`);
-  return items;
-}
-
-function mapDummyJsonSubcategory(item, subcategoryBySlug) {
-  const cat = String(item.category || '').toLowerCase();
-  if (cat === 'smartphones') return subcategoryBySlug.get('mobiles');
-  if (cat === 'laptops') return subcategoryBySlug.get('laptops');
-  if (cat === 'furniture') {
-    const text = `${item.title || ''} ${item.description || ''}`;
-    if (/sofa|bed|couch|mattress/i.test(text)) {
-      return subcategoryBySlug.get('sofas-beds');
-    }
-    if (/table|chair|desk|stool|bench/i.test(text)) {
-      return subcategoryBySlug.get('tables-chairs');
-    }
-    return Math.random() < 0.5
-      ? subcategoryBySlug.get('sofas-beds')
-      : subcategoryBySlug.get('tables-chairs');
-  }
-  return null;
-}
-
-async function loadDummyJsonListings(subcategoryBySlug) {
-  const rawPath = path.join(ROOT_DIR, 'data', 'products_raw', 'dummyjson.json');
-  let raw;
-  try {
-    raw = await readJson(rawPath);
-  } catch (err) {
-    if (err.code === 'ENOENT') {
-      console.log('No data/products_raw/dummyjson.json found, skipping DummyJSON import.');
-      return [];
-    }
-    throw err;
-  }
-
-  const products = Array.isArray(raw) ? raw : raw.products || [];
-  const items = [];
-
-  for (const prod of products) {
-    const sub = mapDummyJsonSubcategory(prod, subcategoryBySlug);
-    if (!sub) continue;
-
-    const factor = 0.4 + Math.random() * 0.3;
-    const price = Math.round(Number(prod.price || 0) * 85 * factor);
-    const years = Math.floor(Math.random() * 4) + 1;
-    const baseDesc = String(prod.description || '').trim();
-    const description = `${baseDesc}${baseDesc.endsWith('.') ? '' : '.'} Used for about ${years} year(s), good condition.`;
-    const images =
-      Array.isArray(prod.images) && prod.images.length > 0
-        ? prod.images
-        : prod.thumbnail
-          ? [prod.thumbnail]
-          : [];
-
-    items.push({
-      type: 'product',
-      title: prod.title,
-      description,
-      price,
-      areaHint: null,
-      categoryId: sub.parent_id,
-      categorySlug: sub.parentSlug,
-      subcategoryId: sub.id,
-      images,
-    });
-  }
-
-  console.log(`Loaded ${items.length} mapped listings from dummyjson.json`);
-  return items;
-}
-
-function pickAreaForCity(city, areaHint) {
   if (areaHint) {
     const target = slugify(areaHint);
-    const matched = city.areas.find(
+    const byHint = city.areas.find(
       (a) => a.slug === target || a.name.toLowerCase() === areaHint.toLowerCase()
     );
-    if (matched) return matched;
+    if (byHint) return byHint;
   }
   return pickRandom(city.areas);
 }
 
-function assignCitiesAndBuildRows(rawItems, citiesList, userIds) {
+function assignDemoQuotasAndBuildRows(readyItems, citiesList, subcategoryBySlug, userIds) {
   const cityBySlug = new Map(citiesList.map((c) => [c.slug, c]));
-  const assignedCity = new Array(rawItems.length).fill(null);
-  const comboCounts = new Map();
+  const assignedCity = new Array(readyItems.length).fill(null);
 
-  // First pass: satisfy CITIES_TO_DEMO combos (>= 3 listings each)
-  for (const combo of CITIES_TO_DEMO) {
-    const citySlug = typeof combo === 'string' ? combo : combo.city;
+  const availableSubs = [...new Set(readyItems.map((i) => i.subcategorySlug))];
+  const cityTotals = new Map();
+  const citySubCounts = new Map();
+
+  const incCount = (citySlug, subSlug) => {
+    cityTotals.set(citySlug, (cityTotals.get(citySlug) || 0) + 1);
+    const key = `${citySlug}:${subSlug}`;
+    citySubCounts.set(key, (citySubCounts.get(key) || 0) + 1);
+  };
+
+  // Pass 1: satisfy per-subcategory minimums in DEMO_CITIES (preferring items already hinted for that city)
+  for (const [citySlug, quota] of Object.entries(DEMO_CITIES)) {
     const targetCity = cityBySlug.get(citySlug);
-    if (!targetCity) {
-      console.warn(`CITIES_TO_DEMO references unknown city slug "${citySlug}"`);
-      continue;
-    }
+    if (!targetCity) continue;
 
-    const categorySlugs =
-      typeof combo === 'string'
-        ? [...new Set(rawItems.map((i) => i.categorySlug))]
-        : [combo.category];
+    for (const subSlug of availableSubs) {
+      const key = `${citySlug}:${subSlug}`;
+      const minPerSub = quota.minPerSubcategory || 0;
 
-    for (const catSlug of categorySlugs) {
-      const key = `${citySlug}:${catSlug}`;
-      let count = comboCounts.get(key) || 0;
-
-      for (let i = 0; i < rawItems.length && count < 3; i += 1) {
-        if (assignedCity[i] !== null || rawItems[i].categorySlug !== catSlug) continue;
-        assignedCity[i] = targetCity;
-        count += 1;
-      }
-
-      comboCounts.set(key, count);
-      if (count < 3) {
-        console.warn(`Only ${count} listing(s) available for demo combo ${key} (wanted 3)`);
+      for (const preferHinted of [true, false]) {
+        for (let i = 0; i < readyItems.length && (citySubCounts.get(key) || 0) < minPerSub; i += 1) {
+          if (assignedCity[i] !== null || readyItems[i].subcategorySlug !== subSlug) continue;
+          if (preferHinted && readyItems[i].citySlug !== citySlug) continue;
+          assignedCity[i] = targetCity;
+          incCount(citySlug, subSlug);
+        }
       }
     }
   }
 
-  // Remaining listings get a random city
-  for (let i = 0; i < rawItems.length; i += 1) {
+  // Pass 2: satisfy minTotal per DEMO_CITIES entry
+  for (const [citySlug, quota] of Object.entries(DEMO_CITIES)) {
+    const targetCity = cityBySlug.get(citySlug);
+    if (!targetCity) continue;
+    const minTotal = quota.minTotal || 0;
+
+    for (const preferHinted of [true, false]) {
+      for (let i = 0; i < readyItems.length && (cityTotals.get(citySlug) || 0) < minTotal; i += 1) {
+        if (assignedCity[i] !== null) continue;
+        if (preferHinted && readyItems[i].citySlug !== citySlug) continue;
+        assignedCity[i] = targetCity;
+        incCount(citySlug, readyItems[i].subcategorySlug);
+      }
+    }
+  }
+
+  // Pass 3: remaining items keep their built citySlug or fall back to a random city
+  for (let i = 0; i < readyItems.length; i += 1) {
     if (!assignedCity[i]) {
-      assignedCity[i] = pickRandom(citiesList);
+      const chosen = cityBySlug.get(readyItems[i].citySlug) || pickRandom(citiesList);
+      assignedCity[i] = chosen;
+      incCount(chosen.slug, readyItems[i].subcategorySlug);
     }
   }
 
   const usedSlugs = new Set();
+  const rows = [];
 
-  return rawItems.map((item, idx) => {
-    const city = assignedCity[idx];
-    const area = pickAreaForCity(city, item.areaHint);
-    return {
+  for (let i = 0; i < readyItems.length; i += 1) {
+    const item = readyItems[i];
+    const sub = subcategoryBySlug.get(item.subcategorySlug);
+    if (!sub) continue;
+
+    const city = assignedCity[i];
+    const area = pickAreaForCity(city, item.areaSlug, item.areaHint);
+
+    rows.push({
       user_id: pickRandom(userIds),
-      type: item.type,
+      type: item.type === 'service' ? 'service' : 'product',
       title: item.title,
       slug: makeUniqueSlug(item.title, usedSlugs),
       description: item.description,
-      category_id: item.categoryId,
-      subcategory_id: item.subcategoryId,
+      category_id: sub.parent_id,
+      subcategory_id: sub.id,
       country_id: city.countryId,
       state_id: city.stateId,
       city_id: city.id,
       area_id: area.id,
       price: item.price,
-      images: item.images,
+      images: Array.isArray(item.images) ? item.images : [],
       status: 'active',
-      created_at: randomRecentIso(30),
-    };
-  });
+      created_at: item.created_at || new Date().toISOString(),
+    });
+  }
+
+  return { rows, cityTotals, availableSubs };
 }
 
 async function main() {
-  const citiesList = await seedLocations();
-  const { subcategoryBySlug } = await seedCategories();
-  const userIds = await ensureDemoUsers();
-
-  const generated = await loadGeneratedListings(subcategoryBySlug);
-  const dummy = await loadDummyJsonListings(subcategoryBySlug);
-  const allItems = [...generated, ...dummy];
-
-  if (allItems.length === 0) {
-    console.log('No listing source files found; nothing to insert into listings.');
-    return;
+  const readyPath = path.join(ROOT_DIR, 'data', 'listings_ready.json');
+  let readyItems;
+  try {
+    readyItems = await readJson(readyPath);
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      console.error('data/listings_ready.json not found. Run `node scripts/buildListings.js` first.');
+      process.exit(1);
+    }
+    throw err;
   }
 
-  const rows = assignCitiesAndBuildRows(allItems, citiesList, userIds);
-  let inserted = 0;
+  const citiesList = await seedLocations();
+  const subcategoryBySlug = await seedCategories();
+  const userIds = await ensureDemoUsers();
 
+  // Delete existing listings first (favorites, reports, and events cascade automatically)
+  const { error: delErr } = await supabase
+    .from('listings')
+    .delete()
+    .neq('id', '00000000-0000-0000-0000-000000000000');
+  if (delErr) throw delErr;
+  console.log('Cleared existing listings (cascaded events/favorites/reports).');
+
+  const { rows, cityTotals } = assignDemoQuotasAndBuildRows(
+    readyItems,
+    citiesList,
+    subcategoryBySlug,
+    userIds
+  );
+
+  let inserted = 0;
   for (let i = 0; i < rows.length; i += BATCH_SIZE) {
     const batch = rows.slice(i, i + BATCH_SIZE);
     const { error } = await supabase.from('listings').insert(batch);
@@ -462,7 +365,22 @@ async function main() {
     console.log(`Inserted batch ${Math.floor(i / BATCH_SIZE) + 1}: ${inserted}/${rows.length}`);
   }
 
-  console.log(`Done! Total listings inserted: ${inserted}`);
+  const subTotals = new Map();
+  for (const item of readyItems) {
+    subTotals.set(item.subcategorySlug, (subTotals.get(item.subcategorySlug) || 0) + 1);
+  }
+
+  console.log('\nCounts per city:');
+  for (const [city, count] of [...cityTotals.entries()].sort((a, b) => b[1] - a[1])) {
+    console.log(`  ${city}: ${count}`);
+  }
+
+  console.log('\nCounts per subcategory:');
+  for (const [sub, count] of [...subTotals.entries()].sort((a, b) => b[1] - a[1])) {
+    console.log(`  ${sub}: ${count}`);
+  }
+
+  console.log(`\nDone! Total listings seeded: ${inserted}`);
 }
 
 main().catch((err) => {
