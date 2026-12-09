@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Split & Window AC Service, Gas Refill & Repair",
+    "description": "Same-day doorstep AC servicing, jet pump cleaning, and R32/R410 gas refilling across Indore. 10 years experience with 30-day service warranty on spare parts. Call for inspection, no visiting charge if repaired.",
+    "price": 499,
+    "type": "service",
+    "areaHint": "Vijay Nagar",
+    "imageQuery": "air conditioner technician repair"
+  },
+  {
+    "title": "Laptop Repair, SSD Upgrade & Motherboard Service",
+    "description": "Chip-level laptop repair for Dell, HP, Lenovo, and MacBook at transparent rates. Hinge repair, battery replacement, thermal paste service, and NVMe SSD upgrades done within 2 hours.",
+    "price": 650,
+    "type": "service",
+    "areaHint": "Palasia",
+    "imageQuery": "laptop hardware repair technician"
+  },
+  {
+    "title": "Mobile Screen & Battery Replacement (Doorstep)",
+    "description": "Broken smartphone display, charging port, or weak battery replaced in front of you in 45 minutes. Original quality spares for iPhone, Samsung, OnePlus, and Xiaomi with 3-month warranty.",
+    "price": 1200,
+    "type": "service",
+    "areaHint": "Rajwada",
+    "imageQuery": "smartphone repair workbench tools"
+  },
+  {
+    "title": "Front-Load & Top-Load Washing Machine Repair",
+    "description": "Doorstep repair for LG, Samsung, Bosch, and Whirlpool washing machines. Drum noise, drain pump blockage, PCB fault, and spin issues fixed cleanly at home.",
+    "price": 399,
+    "type": "service",
+    "areaHint": "Saket",
+    "imageQuery": "washing machine appliance repair"
+  },
+  {
+    "title": "Certified Electrician for Wiring, MCB & Fan Fitting",
+    "description": "Available for inverter connection, MCB box tripping, ceiling fan installation, geyser switch, and complete flat wiring checks. Quick response within 1 hour in nearby colonies.",
+    "price": 300,
+    "type": "service",
+    "areaHint": "Bhawarkuan",
+    "imageQuery": "electrician wiring multimeter tools"
+  },
+  {
+    "title": "24x7 Plumber for Leakage, Tap & Bathroom Fitting",
+    "description": "All plumbing work including concealed pipe leakage, flush tank repair, washbasin installation, and overhead tank cleaning. Honest rates discussed upfront before starting work.",
+    "price": 350,
+    "type": "service",
+    "areaHint": "Vijay Nagar",
+    "imageQuery": "plumber wrench pipe repair"
+  },
+  {
+    "title": "RO Water Purifier Service & Filter Kit Change",
+    "description": "Complete RO + UV servicing with sediment, carbon, and membrane replacement for Kent, Aquaguard, and Pureit models. Free TDS water quality check included.",
+    "price": 450,
+    "type": "service",
+    "areaHint": "Palasia",
+    "imageQuery": "water filter kitchen sink repair"
+  },
+  {
+    "title": "Refrigerator Cooling Fix & Compressor Replacement",
+    "description": "Single-door, double-door, and side-by-side fridge repair at your doorstep. Gas charging, thermostat replacement, and defrost timer issues solved same day.",
+    "price": 449,
+    "type": "service",
+    "areaHint": "Bhawarkuan",
+    "imageQuery": "refrigerator kitchen appliance repair"
+  },
+  {
+    "title": "Carpenter Service for Wardrobe, Door & Bed Repair",
+    "description": "Skilled carpenter available for modular kitchen hinges, sliding wardrobe channels, door lock fitting, and wooden bed assembly/disassembly while shifting house.",
+    "price": 400,
+    "type": "service",
+    "areaHint": "Saket",
+    "imageQuery": "carpenter wood tools workshop"
+  },
+  {
+    "title": "Two-Wheeler Doorstep Servicing & Oil Change",
+    "description": "Full bike and scooter periodic service right at your parking spot—engine oil change, air filter cleaning, brake shoe adjustment, and chain lubrication in 60 minutes.",
+    "price": 599,
+    "type": "service",
+    "areaHint": "Vijay Nagar",
+    "imageQuery": "motorcycle mechanic repair tools"
+  },
+  {
+    "title": "CCTV Camera Installation & DVR Setup (Home/Shop)",
+    "description": "HD and Wi-Fi CCTV camera installation with mobile live-view setup for homes, offices, and shops. Neat concealed cabling with 1-year installation support.",
+    "price": 1500,
+    "type": "service",
+    "areaHint": "Rajwada",
+    "imageQuery": "security camera cctv installation"
+  },
+  {
+    "title": "Sofa, Carpet & Mattress Deep Steam Cleaning",
+    "description": "Professional foam shampooing and vacuum extraction for 5-seater fabric sofas, dining chairs, and mattresses. Removes stains and dust mites within 2 hours.",
+    "price": 799,
+    "type": "service",
+    "areaHint": "Palasia",
+    "imageQuery": "sofa vacuum cleaning living room"
+  }
+]

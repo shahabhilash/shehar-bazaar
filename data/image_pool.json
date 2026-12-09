@@ -347,7 +347,52 @@
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/US_Navy_040831-N-7568S-002_Aviation_Electronics_Technician_2nd_Class_Kevin_Williams%2C_of_Decatur%2C_Ga.%2C_repairs_a_circuit_card_for_a_UPM-136_transponder.jpg/960px-US_Navy_040831-N-7568S-002_Aviation_Electronics_Technician_2nd_Class_Kevin_Williams%2C_of_Decatur%2C_Ga.%2C_repairs_a_circuit_card_for_a_UPM-136_transponder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/US_Navy_081202-N-6764G-093_Electronics_Technician_3rd_Class_Scott_Clark_repairs_a_circuit_board.jpg/960px-US_Navy_081202-N-6764G-093_Electronics_Technician_3rd_Class_Scott_Clark_repairs_a_circuit_board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
-    "queries": {}
+    "queries": {
+      "air conditioner technician repair": [
+        "https://upload.wikimedia.org/wikipedia/commons/c/cd/Air_conditioning_and_refrigeration_repair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502254%29.jpg/960px-379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502254%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502255%29.jpg/960px-379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502255%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502256%29.jpg/960px-379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502256%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502257%29.jpg/960px-379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502257%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ],
+      "laptop hardware repair technician": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Replacing_hardware_160210-F-KR223-021.jpg/960px-Replacing_hardware_160210-F-KR223-021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ],
+      "washing machine appliance repair": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Appliance_Doctors_Inc.JPG/960px-Appliance_Doctors_Inc.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://upload.wikimedia.org/wikipedia/commons/0/0d/Home_appliance_repair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Seattle_City_Light_range_repair%2C_1960_%2852030653647%29.jpg/960px-Seattle_City_Light_range_repair%2C_1960_%2852030653647%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://upload.wikimedia.org/wikipedia/commons/1/1d/Liam_Smith%27s_Appliance_Repairs_%5E_Sales_shop_in_Tywyn_-_geograph.org.uk_-_5166540.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Appliance_repair_service_in_Stoke_Road_-_geograph.org.uk_-_7097281.jpg/960px-Appliance_repair_service_in_Stoke_Road_-_geograph.org.uk_-_7097281.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ],
+      "refrigerator kitchen appliance repair": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Appliance_Doctors_Inc.JPG/960px-Appliance_Doctors_Inc.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://upload.wikimedia.org/wikipedia/commons/0/0d/Home_appliance_repair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Seattle_City_Light_range_repair%2C_1960_%2852030653647%29.jpg/960px-Seattle_City_Light_range_repair%2C_1960_%2852030653647%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://upload.wikimedia.org/wikipedia/commons/1/1d/Liam_Smith%27s_Appliance_Repairs_%5E_Sales_shop_in_Tywyn_-_geograph.org.uk_-_5166540.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://upload.wikimedia.org/wikipedia/commons/a/ab/Hotpoint_appliance_repairs_van%2C_Rowan_Way%2C_Malpas%2C_Newport_-_geograph.org.uk_-_7039929.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      ],
+      "carpenter wood tools workshop": [
+        "https://upload.wikimedia.org/wikipedia/commons/f/fa/Carpentry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Po%C5%9Bwi%C4%99cenie_zak%C5%82adu_stolarskiego_pana_Gaszczy%C5%84skiego_w_Warszawie_%2858693%29.jpg/960px-Po%C5%9Bwi%C4%99cenie_zak%C5%82adu_stolarskiego_pana_Gaszczy%C5%84skiego_w_Warszawie_%2858693%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/John_Pydynkowski%2C_23k_gold_leaf_artist_woodcarver._Salem%2C_Massachusetts%2C_in_the_21st_century_photographed_at_his_studio%2C_inside%2C_%28pic%2Ca12o14%29.jpg/960px-John_Pydynkowski%2C_23k_gold_leaf_artist_woodcarver._Salem%2C_Massachusetts%2C_in_the_21st_century_photographed_at_his_studio%2C_inside%2C_%28pic%2Ca12o14%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/John_Pydynkowski%2C_23k_gold_leaf_artist_woodcarver._photographed_at_his_studio%2C_inside%2C_%28pic%2C9o14%29.jpg/960px-John_Pydynkowski%2C_23k_gold_leaf_artist_woodcarver._photographed_at_his_studio%2C_inside%2C_%28pic%2C9o14%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://upload.wikimedia.org/wikipedia/commons/a/ab/John_Pydynkowski%2C_23k_gold_leaf_artist_woodcarver._photographed_at_his_studio%2C_inside%2C_%28pic%2Ca7o14%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      ],
+      "motorcycle mechanic repair tools": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/DFC_4703_A_mechanic_works_on_a_motorcycle_engine_on_the_workshop_floor_focused_on_repairing_the_bike_amid_tools_and_parts.jpg/960px-DFC_4703_A_mechanic_works_on_a_motorcycle_engine_on_the_workshop_floor_focused_on_repairing_the_bike_amid_tools_and_parts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/DFC_3998_A_rugged_motorcycle_parked_in_front_of_a_small_well-used_workshop_filled_with_tools_and_spare_parts.jpg/960px-DFC_3998_A_rugged_motorcycle_parked_in_front_of_a_small_well-used_workshop_filled_with_tools_and_spare_parts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Mechanic_repairs_motorcycle_while_enjoying_a_sunny_afternoon.jpg/960px-Mechanic_repairs_motorcycle_while_enjoying_a_sunny_afternoon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/DSC_9542_A_mechanic_crouches_amid_tools_and_parts_inspecting_a_small_component_while_surrounded_by_sacks_and_scooter_pieces_in_a_busy_repair_shop.jpg/960px-DSC_9542_A_mechanic_crouches_amid_tools_and_parts_inspecting_a_small_component_while_surrounded_by_sacks_and_scooter_pieces_in_a_busy_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ],
+      "security camera cctv installation": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Video_Surveillance_System_installation.JPG/960px-Video_Surveillance_System_installation.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Video_Surveillance_Installation.jpg/960px-Video_Surveillance_Installation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/CCTV_Camera%27s.jpg/960px-CCTV_Camera%27s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/CCTV_installation%2C_Broadlea_Grove_-_geograph.org.uk_-_6559554.jpg/960px-CCTV_installation%2C_Broadlea_Grove_-_geograph.org.uk_-_6559554.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Solar_Powered_4G_PTZ_CCTV_Camera_Installation_Chennai.jpg/960px-Solar_Powered_4G_PTZ_CCTV_Camera_Installation_Chennai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    }
   },
   "sofas-beds": {
     "_default": [
@@ -362,26 +407,6 @@
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Zempl%C3%ADn_Museum_in_Michalovce_-_History_permanent_exhibition_-_Dining_room_-_Late_Art_Nouveau_furniture_set%2C_dining_table%2C_chairs%2C_early_20th_century_02.jpg/960px-Zempl%C3%ADn_Museum_in_Michalovce_-_History_permanent_exhibition_-_Dining_room_-_Late_Art_Nouveau_furniture_set%2C_dining_table%2C_chairs%2C_early_20th_century_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Zempl%C3%ADn_Museum_in_Michalovce_-_History_permanent_exhibition_-_Dining_room_-_Furniture_set_from_the_WWI_and_first_Czechoslovak_Republic_eras%2C_1910-1930%2C_extendable_%28draw_extension%29_dining_table%2C_six_chairs_06.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Zempl%C3%ADn_Museum_in_Michalovce_-_History_permanent_exhibition_-_Dining_room_-_Furniture_set_from_the_WWI_and_first_Czechoslovak_Republic_eras%2C_1910-1930%2C_extendable_%28draw_extension%29_dining_table%2C_six_chairs_07.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    ],
-    "queries": {}
-  },
-  "full-time": {
-    "_default": [
-      "https://upload.wikimedia.org/wikipedia/commons/1/17/EFTA00000865_-_Modern_office_workspace_featuring_multiple_monitors_on_a_wall_a_laptop_on_a_desk_and_a_cluttered_yet_functional_setup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Professional_woman_working_at_desk_with_laptop_and_documents_in_bright_office_setting.jpg/960px-Professional_woman_working_at_desk_with_laptop_and_documents_in_bright_office_setting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Young_woman_takes_selfie_at_home_workspace_with_breakfast_and_laptop_in_the_morning.jpg/960px-Young_woman_takes_selfie_at_home_workspace_with_breakfast_and_laptop_in_the_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Person_writing_in_notebook_while_using_laptop_at_a_modern_workspace.jpg/960px-Person_writing_in_notebook_while_using_laptop_at_a_modern_workspace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Mini_shopping_cart_placed_on_a_table_next_to_a_laptop_in_a_modern_office_setting.jpg/960px-Mini_shopping_cart_placed_on_a_table_next_to_a_laptop_in_a_modern_office_setting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    ],
-    "queries": {}
-  },
-  "part-time": {
-    "_default": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/%E3%81%AD%E3%81%88%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%282203075939%29.jpg/960px-%E3%81%AD%E3%81%88%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%282203075939%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Confused._%28Unsplash%29.jpg/960px-Confused._%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Porto_Rico_Importing_Co._%28Coffee_importer_%26_barista_counter%2C_Bleecker_St._location%29_%E2%80%93_January_2023_%E2%80%93_by_MainlyTwelve.jpg/960px-Porto_Rico_Importing_Co._%28Coffee_importer_%26_barista_counter%2C_Bleecker_St._location%29_%E2%80%93_January_2023_%E2%80%93_by_MainlyTwelve.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Interior_Mocha_Joe%27s_Cafe_82_Main_Street_Brattleboro_VT_June_2024_01.jpg/960px-Interior_Mocha_Joe%27s_Cafe_82_Main_Street_Brattleboro_VT_June_2024_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/960px-Barista_prepares_espresso_at_coffee_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "queries": {}
   }

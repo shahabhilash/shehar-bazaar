@@ -1,0 +1,1286 @@
+[
+  {
+    "type": "product",
+    "subcategorySlug": "sofas-beds",
+    "title": "Annibale Colombo Bed",
+    "description": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom. Used for about 1 year(s), good condition.",
+    "price": 101991,
+    "citySlug": "bengaluru",
+    "areaSlug": "hsr-layout",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/3.webp"
+    ],
+    "created_at": "2026-11-29T23:04:58.795Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "sofas-beds",
+    "title": "Annibale Colombo Sofa",
+    "description": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room. Used for about 1 year(s), good condition.",
+    "price": 140827,
+    "citySlug": "bhopal",
+    "areaSlug": "tt-nagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/3.webp"
+    ],
+    "created_at": "2026-11-08T01:23:05.846Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "sofas-beds",
+    "title": "Bedside Table African Cherry",
+    "description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance. Used for about 4 year(s), good condition.",
+    "price": 14855,
+    "citySlug": "nagpur",
+    "areaSlug": "sitabuldi",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/3.webp"
+    ],
+    "created_at": "2026-11-08T07:50:52.226Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "tables-chairs",
+    "title": "Knoll Saarinen Executive Conference Chair",
+    "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design. Used for about 2 year(s), good condition.",
+    "price": 29535,
+    "citySlug": "pune",
+    "areaSlug": "viman-nagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/3.webp"
+    ],
+    "created_at": "2026-12-09T17:35:59.635Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "tables-chairs",
+    "title": "Wooden Bathroom Sink With Mirror",
+    "description": "The Wooden Bathroom Sink with Mirror is a unique and stylish addition to your bathroom, featuring a wooden sink countertop and a matching mirror. Used for about 4 year(s), good condition.",
+    "price": 45075,
+    "citySlug": "nagpur",
+    "areaSlug": "civil-lines",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/3.webp"
+    ],
+    "created_at": "2026-12-09T17:59:08.864Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "laptops",
+    "title": "Apple MacBook Pro 14 Inch Space Grey",
+    "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display. Used for about 1 year(s), good condition.",
+    "price": 76474,
+    "citySlug": "south-delhi",
+    "areaSlug": "greater-kailash",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "created_at": "2026-11-20T18:12:37.531Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "laptops",
+    "title": "Asus Zenbook Pro Dual Screen Laptop",
+    "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals. Used for about 1 year(s), good condition.",
+    "price": 73230,
+    "citySlug": "bhopal",
+    "areaSlug": "tt-nagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/3.webp"
+    ],
+    "created_at": "2026-12-02T07:40:30.045Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "laptops",
+    "title": "Huawei Matebook X Pro",
+    "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go. Used for about 1 year(s), good condition.",
+    "price": 72302,
+    "citySlug": "mangaluru",
+    "areaSlug": "kankanady",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/3.webp"
+    ],
+    "created_at": "2026-12-06T05:07:01.867Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "laptops",
+    "title": "Lenovo Yoga 920",
+    "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability. Used for about 1 year(s), good condition.",
+    "price": 55262,
+    "citySlug": "indore",
+    "areaSlug": "bhawarkuan",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/3.webp"
+    ],
+    "created_at": "2026-12-02T05:16:28.318Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "laptops",
+    "title": "New DELL XPS 13 9300 Laptop",
+    "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks. Used for about 2 year(s), good condition.",
+    "price": 72618,
+    "citySlug": "nagpur",
+    "areaSlug": "manish-nagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/3.webp"
+    ],
+    "created_at": "2026-12-07T09:42:19.663Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Generic Motorcycle",
+    "description": "The Generic Motorcycle is a versatile and reliable bike suitable for various riding preferences. With a balanced design, it provides a comfortable and efficient riding experience. Used for about 3 year(s), good condition.",
+    "price": 183729,
+    "citySlug": "mumbai",
+    "areaSlug": "dadar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/motorcycle/generic-motorcycle/1.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/generic-motorcycle/2.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/generic-motorcycle/3.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/generic-motorcycle/4.webp"
+    ],
+    "created_at": "2026-12-09T13:51:40.350Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Kawasaki Z800",
+    "description": "The Kawasaki Z800 is a powerful and agile sportbike known for its striking design and performance. It's equipped with advanced features, making it a favorite among motorcycle enthusiasts. Used for about 1 year(s), good condition.",
+    "price": 361066,
+    "citySlug": "bhopal",
+    "areaSlug": "kolar-road",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/1.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/2.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/3.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/4.webp"
+    ],
+    "created_at": "2026-11-18T10:41:04.150Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "MotoGP CI.H1",
+    "description": "The MotoGP CI.H1 is a high-performance motorcycle inspired by MotoGP racing technology. It offers cutting-edge features and precision engineering for an exhilarating riding experience. Used for about 1 year(s), good condition.",
+    "price": 787567,
+    "citySlug": "mumbai",
+    "areaSlug": "bandra-west",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/motorcycle/motogp-ci.h1/1.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/motogp-ci.h1/2.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/motogp-ci.h1/3.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/motogp-ci.h1/4.webp"
+    ],
+    "created_at": "2026-11-06T01:20:56.770Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Scooter Motorcycle",
+    "description": "The Scooter Motorcycle is a practical and fuel-efficient bike ideal for urban commuting. It features a step-through design and user-friendly controls for easy maneuverability. Used for about 2 year(s), good condition.",
+    "price": 176032,
+    "citySlug": "mumbai",
+    "areaSlug": "bandra-west",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/1.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/2.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/3.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/4.webp"
+    ],
+    "created_at": "2026-12-09T07:12:10.131Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Sportbike Motorcycle",
+    "description": "The Sportbike Motorcycle is designed for speed and agility, with a sleek and aerodynamic profile. It's suitable for riders looking for a dynamic and thrilling riding experience. Used for about 3 year(s), good condition.",
+    "price": 340022,
+    "citySlug": "pune",
+    "areaSlug": "hinjewadi",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/motorcycle/sportbike-motorcycle/1.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/sportbike-motorcycle/2.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/sportbike-motorcycle/3.webp",
+      "https://cdn.dummyjson.com/product-images/motorcycle/sportbike-motorcycle/4.webp"
+    ],
+    "created_at": "2026-12-08T15:31:57.884Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "iPhone 5s",
+    "description": "The iPhone 5s is a classic smartphone known for its compact design and advanced features during its release. While it's an older model, it still provides a reliable user experience. Used for about 4 year(s), good condition.",
+    "price": 11790,
+    "citySlug": "north-delhi",
+    "areaSlug": "civil-lines",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/3.webp"
+    ],
+    "created_at": "2026-11-27T06:30:52.608Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "iPhone 6",
+    "description": "The iPhone 6 is a stylish and capable smartphone with a larger display and improved performance. It introduced new features and design elements, making it a popular choice in its time. Used for about 4 year(s), good condition.",
+    "price": 13229,
+    "citySlug": "south-delhi",
+    "areaSlug": "lajpat-nagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/3.webp"
+    ],
+    "created_at": "2026-12-06T11:35:37.155Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "iPhone 13 Pro",
+    "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology. Used for about 3 year(s), good condition.",
+    "price": 50245,
+    "citySlug": "mangaluru",
+    "areaSlug": "surathkal",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/3.webp"
+    ],
+    "created_at": "2026-11-28T07:29:16.787Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "iPhone X",
+    "description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation. Used for about 2 year(s), good condition.",
+    "price": 42682,
+    "citySlug": "pune",
+    "areaSlug": "viman-nagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/3.webp"
+    ],
+    "created_at": "2026-11-28T17:33:01.635Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Oppo A57",
+    "description": "The Oppo A57 is a mid-range smartphone known for its sleek design and capable features. It offers a balance of performance and affordability, making it a popular choice. Used for about 3 year(s), good condition.",
+    "price": 10824,
+    "citySlug": "bengaluru",
+    "areaSlug": "jayanagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/3.webp"
+    ],
+    "created_at": "2026-11-20T21:36:11.115Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Oppo F19 Pro Plus",
+    "description": "The Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience. Used for about 2 year(s), good condition.",
+    "price": 24101,
+    "citySlug": "mysuru",
+    "areaSlug": "jayalakshmipuram",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/3.webp"
+    ],
+    "created_at": "2026-11-05T20:59:51.242Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Oppo K1",
+    "description": "The Oppo K1 series offers a range of smartphones with various features and specifications. Known for their stylish design and reliable performance, the Oppo K1 series caters to diverse user preferences. Used for about 4 year(s), good condition.",
+    "price": 15021,
+    "citySlug": "nagpur",
+    "areaSlug": "dharampeth",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/3.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/4.webp"
+    ],
+    "created_at": "2026-10-28T19:13:08.509Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Realme C35",
+    "description": "The Realme C35 is a budget-friendly smartphone with a focus on providing essential features for everyday use. It offers a reliable performance and user-friendly experience. Used for about 3 year(s), good condition.",
+    "price": 7946,
+    "citySlug": "mysuru",
+    "areaSlug": "saraswathipuram",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/3.webp"
+    ],
+    "created_at": "2026-11-24T11:47:04.553Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Realme X",
+    "description": "The Realme X is a mid-range smartphone known for its sleek design and impressive display. It offers a good balance of performance and camera capabilities for users seeking a quality device. Used for about 4 year(s), good condition.",
+    "price": 11235,
+    "citySlug": "mysuru",
+    "areaSlug": "kuvempunagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-x/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-x/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-x/3.webp"
+    ],
+    "created_at": "2026-12-07T08:36:35.540Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Realme XT",
+    "description": "The Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts. Used for about 2 year(s), good condition.",
+    "price": 19512,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/3.webp"
+    ],
+    "created_at": "2026-12-06T07:50:23.686Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Samsung Galaxy S7",
+    "description": "The Samsung Galaxy S7 is a flagship smartphone known for its sleek design and advanced features. It features a high-resolution display, powerful camera, and robust performance. Used for about 2 year(s), good condition.",
+    "price": 15143,
+    "citySlug": "mumbai",
+    "areaSlug": "powai",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/3.webp"
+    ],
+    "created_at": "2026-11-11T02:56:34.539Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Samsung Galaxy S8",
+    "description": "The Samsung Galaxy S8 is a premium smartphone with an Infinity Display, offering a stunning visual experience. It boasts advanced camera capabilities and cutting-edge technology. Used for about 3 year(s), good condition.",
+    "price": 29553,
+    "citySlug": "nagpur",
+    "areaSlug": "sadar",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/3.webp"
+    ],
+    "created_at": "2026-11-09T04:28:03.005Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Samsung Galaxy S10",
+    "description": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology. Used for about 4 year(s), good condition.",
+    "price": 37856,
+    "citySlug": "bengaluru",
+    "areaSlug": "hsr-layout",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/3.webp"
+    ],
+    "created_at": "2026-12-01T06:20:16.304Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Vivo S1",
+    "description": "The Vivo S1 is a stylish and mid-range smartphone offering a blend of design and performance. It features a vibrant display, capable camera system, and reliable functionality. Used for about 4 year(s), good condition.",
+    "price": 13739,
+    "citySlug": "mysuru",
+    "areaSlug": "gokulam",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/3.webp"
+    ],
+    "created_at": "2026-10-31T00:36:49.801Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Vivo V9",
+    "description": "The Vivo V9 is a smartphone known for its sleek design and emphasis on capturing high-quality selfies. It features a notch display, dual-camera setup, and a modern design. Used for about 3 year(s), good condition.",
+    "price": 11641,
+    "citySlug": "pune",
+    "areaSlug": "kothrud",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/3.webp"
+    ],
+    "created_at": "2026-12-09T12:47:27.631Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Vivo X21",
+    "description": "The Vivo X21 is a premium smartphone with a focus on cutting-edge technology. It features an in-display fingerprint sensor, a high-resolution display, and advanced camera capabilities. Used for about 3 year(s), good condition.",
+    "price": 19821,
+    "citySlug": "mumbai",
+    "areaSlug": "malad-west",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/3.webp"
+    ],
+    "created_at": "2026-11-30T23:51:54.883Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "iPad Mini 2021 Starlight",
+    "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience. Used for about 4 year(s), good condition.",
+    "price": 21728,
+    "citySlug": "bengaluru",
+    "areaSlug": "koramangala",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/2.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/3.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/4.webp"
+    ],
+    "created_at": "2026-11-11T08:40:02.018Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Samsung Galaxy Tab S8 Plus Grey",
+    "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment. Used for about 2 year(s), good condition.",
+    "price": 32921,
+    "citySlug": "ujjain",
+    "areaSlug": "nanakheda",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/2.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/3.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/4.webp"
+    ],
+    "created_at": "2026-12-07T09:11:02.333Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "mobiles",
+    "title": "Samsung Galaxy Tab White",
+    "description": "The Samsung Galaxy Tab in White is a sleek and versatile Android tablet. With a vibrant display, long-lasting battery, and a range of features, it offers a great user experience for various tasks. Used for about 4 year(s), good condition.",
+    "price": 20534,
+    "citySlug": "south-delhi",
+    "areaSlug": "greater-kailash",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/1.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/2.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/3.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/4.webp"
+    ],
+    "created_at": "2026-12-06T09:55:40.427Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "cars",
+    "title": "300 Touring",
+    "description": "The 300 Touring is a stylish and comfortable sedan, known for its luxurious features and smooth performance. Used for about 1 year(s), good condition.",
+    "price": 1689786,
+    "citySlug": "bengaluru",
+    "areaSlug": "whitefield",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/vehicle/300-touring/1.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/300-touring/2.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/300-touring/3.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/300-touring/4.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/300-touring/5.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/300-touring/6.webp"
+    ],
+    "created_at": "2026-11-17T15:34:40.606Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "cars",
+    "title": "Charger SXT RWD",
+    "description": "The Charger SXT RWD is a powerful and sporty rear-wheel-drive sedan, offering a blend of performance and practicality. Used for about 3 year(s), good condition.",
+    "price": 1767699,
+    "citySlug": "mangaluru",
+    "areaSlug": "lalbagh",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/1.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/2.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/3.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/4.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/5.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/6.webp"
+    ],
+    "created_at": "2026-11-27T23:12:50.656Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "cars",
+    "title": "Dodge Hornet GT Plus",
+    "description": "The Dodge Hornet GT Plus is a compact and agile hatchback, perfect for urban driving with a touch of sportiness. Used for about 4 year(s), good condition.",
+    "price": 1592656,
+    "citySlug": "mysuru",
+    "areaSlug": "jayalakshmipuram",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/vehicle/dodge-hornet-gt-plus/1.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/dodge-hornet-gt-plus/2.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/dodge-hornet-gt-plus/3.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/dodge-hornet-gt-plus/4.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/dodge-hornet-gt-plus/5.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/dodge-hornet-gt-plus/6.webp"
+    ],
+    "created_at": "2026-12-07T14:40:39.239Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "cars",
+    "title": "Durango SXT RWD",
+    "description": "The Durango SXT RWD is a spacious and versatile SUV, known for its strong performance and family-friendly features. Used for about 1 year(s), good condition.",
+    "price": 1335741,
+    "citySlug": "mumbai",
+    "areaSlug": "malad-west",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/1.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/2.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/3.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/4.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/5.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/durango-sxt-rwd/6.webp"
+    ],
+    "created_at": "2026-11-12T10:01:55.579Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "cars",
+    "title": "Pacifica Touring",
+    "description": "The Pacifica Touring is a stylish and well-equipped minivan, offering comfort and convenience for family journeys. Used for about 2 year(s), good condition.",
+    "price": 1184428,
+    "citySlug": "bengaluru",
+    "areaSlug": "koramangala",
+    "areaHint": null,
+    "images": [
+      "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/1.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/2.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/3.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/4.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/5.webp",
+      "https://cdn.dummyjson.com/product-images/vehicle/pacifica-touring/6.webp"
+    ],
+    "created_at": "2026-11-24T03:02:19.788Z",
+    "source": "dummyjson"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Royal Enfield Classic 350 Signals 2021",
+    "description": "Selling my 2021 Classic 350 Marsh Grey, single owner and MP09 Indore passing. Done 18,400 km with timely agency servicing and both tyres are still in solid condition. Insurance valid till November, urgent sale because I am shifting to Pune.",
+    "price": 158037,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": "Vijay Nagar",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Royal_Enfield_Classic_350_Head_Light.JPG/960px-Royal_Enfield_Classic_350_Head_Light.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Royal_Enfield_Classic_350.jpg/960px-Royal_Enfield_Classic_350.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Royal_Enfield_Classic_350_2010_Model.jpg/960px-Royal_Enfield_Classic_350_2010_Model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-09T18:06:32.667Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Honda Activa 6G Standard 2022",
+    "description": "Well-maintained 2022 Activa 6G used only for daily office commute by my sister. Only 11,200 km on the odo with zero accident history and smooth engine pick-up. All documents clear with smart key and new battery.",
+    "price": 50548,
+    "citySlug": "indore",
+    "areaSlug": "palasia",
+    "areaHint": "Palasia",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Honda_Activa_Rental-_Goa_4.jpg/960px-Honda_Activa_Rental-_Goa_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-06T02:59:08.071Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Bajaj Pulsar NS200 BS6 Dual ABS",
+    "description": "2020 model Pulsar NS200 in gloss black, driven around 22,000 km mostly on city roads. Chain sprocket and front brake pads changed last month, runs super smooth without any vibration. Slightly negotiable for serious buyers who come for inspection.",
+    "price": 87407,
+    "citySlug": "indore",
+    "areaSlug": "bhawarkuan",
+    "areaHint": "Bhawarkuan",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/My_Darling_As_on_March_2014.jpg/960px-My_Darling_As_on_March_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Bajaj_Pulsar_200_NS.jpg/960px-Bajaj_Pulsar_200_NS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Red_Bajaj_Pulsar_outside_hotel_in_Goa.jpg/960px-Red_Bajaj_Pulsar_outside_hotel_in_Goa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-10-31T12:10:21.924Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "TVS Apache RTR 160 4V Matte Black",
+    "description": "3.5 years old Apache RTR 160 4V with 19,500 km done and neat body condition. Gives around 45 kmpl in city traffic and starts in a single self. RC card and valid PUC available, price is almost fixed.",
+    "price": 85443,
+    "citySlug": "indore",
+    "areaSlug": "rajwada",
+    "areaHint": "Rajwada",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/TVS_Apache_RTR_180_1st_gen_%282008-2012%29.jpg/960px-TVS_Apache_RTR_180_1st_gen_%282008-2012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-23T03:26:34.568Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Hero Splendor Plus Self Start Alloy",
+    "description": "2019 Splendor Plus in very good running condition, driven 29,000 km. Gives best-in-class 60+ mileage and zero maintenance headache. Ideal for daily office or delivery use, transfer is mandatory.",
+    "price": 48786,
+    "citySlug": "indore",
+    "areaSlug": "saket",
+    "areaHint": "Saket",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Hero_Honda_Splendor_2007.jpg/960px-Hero_Honda_Splendor_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Maximilian_I_in_Hans_von_Hungerstein%27s_Strasbourg_Chronicle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hero_Honda_Splendor_Plus_2004_Model.jpg/960px-Hero_Honda_Splendor_Plus_2004_Model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-26T20:03:37.030Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Yamaha R15 V3 Dark Knight Edition",
+    "description": "2021 R15 V3 BS6 with just 13,800 km on the meter, kept covered in basement parking. Scratchless fairing, Motul synthetic oil used always, and rear Michelin tyre installed recently. Looking to upgrade to a bigger tourer, dealers please excuse.",
+    "price": 114383,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": "Vijay Nagar",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/2014_Yamaha_YZF-R15.JPG/960px-2014_Yamaha_YZF-R15.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Yamaha_YZF-R15.jpg/960px-Yamaha_YZF-R15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-05T09:20:56.401Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Suzuki Access 125 Special Edition Disc",
+    "description": "2021 Access 125 Pearl Mirage White with brown seat, driven 14,600 km. Very smooth engine and super comfortable suspension for Indore roads. First owner with original bill and spare key ready.",
+    "price": 56841,
+    "citySlug": "indore",
+    "areaSlug": "palasia",
+    "areaHint": "Palasia",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Suzuki_Access_125%2C_2023.jpg/960px-Suzuki_Access_125%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Suzuki_access_125.jpg/960px-Suzuki_access_125.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-20T12:26:23.542Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "KTM Duke 200 BS6 Orange 2021",
+    "description": "Clean 2021 Duke 200 with 16,200 km done, never raced or abused. Regularly serviced at KTM service centre with full history available. Tyres have 70 percent life left and bike needs zero work.",
+    "price": 144867,
+    "citySlug": "indore",
+    "areaSlug": "bhawarkuan",
+    "areaHint": "Bhawarkuan",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/KTM_DUKE_200_front.JPG/960px-KTM_DUKE_200_front.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/KTM_200_Duke_%2816014684589%29.jpg/960px-KTM_200_Duke_%2816014684589%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/KTM_DUKE_200.jpg/960px-KTM_DUKE_200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-26T15:41:24.056Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "TVS Jupiter Classic 110 With Windshield",
+    "description": "2020 TVS Jupiter Classic, driven 21,000 km within city limits only. Engine is quiet and body has just minor normal-use marks. Great pickup and metal body durability, ready for immediate transfer.",
+    "price": 53102,
+    "citySlug": "indore",
+    "areaSlug": "rajwada",
+    "areaHint": "Rajwada",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Scooter_1.jpg/960px-Scooter_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Scooter_3.jpg/960px-Scooter_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-02T21:39:38.441Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Bajaj Dominar 400 Touring Setup 2022",
+    "description": "2022 Dominar 400 Aurora Green with 12,400 km done on highway weekend rides. Comes fitted with Zana crash guard, saddle stay, and tall visor worth 12k. Mint condition bike, selling only because I barely get time to ride.",
+    "price": 171927,
+    "citySlug": "indore",
+    "areaSlug": "saket",
+    "areaHint": "Saket",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Dominar_400.jpg/960px-Dominar_400.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Moscow%2C_Bajaj_Dominar_400_green%2C_Aug_2026_04.jpg/960px-Moscow%2C_Bajaj_Dominar_400_green%2C_Aug_2026_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Moscow%2C_Bajaj_Dominar_400_green%2C_Aug_2026_05.jpg/960px-Moscow%2C_Bajaj_Dominar_400_green%2C_Aug_2026_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-03T03:55:07.893Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Hero Passion Pro i3s 2018 Model",
+    "description": "6 years old Hero Passion Pro, second owner, 34,000 km driven cleanly. New Amaron battery fitted two months ago and tyres are decent. Good budget commuter bike, slight bargain possible on spot.",
+    "price": 37591,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": "Vijay Nagar",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/The_underground_rail_road_-_a_record_of_facts%2C_authentic_narratives%2C_letters%2C_%26c.%2C_narrating_the_hardships%2C_hair-breadth_escapes%2C_and_death_struggles_of_the_slaves_in_their_efforts_for_freedom%2C_as_%2814574187750%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-09T15:00:05.141Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Royal Enfield Meteor 350 Fireball Yellow",
+    "description": "2022 Meteor 350 with Tripper navigation pod and just 9,800 km on odometer. Condition is almost showroom-like with zero rust or dents. Comprehensive insurance active till next March.",
+    "price": 149061,
+    "citySlug": "indore",
+    "areaSlug": "palasia",
+    "areaHint": "Palasia",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/f2/Royal_Enfield_Meteor.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/The_All_New_Royal_Enfield_Meteor_350.jpg/960px-The_All_New_Royal_Enfield_Meteor_350.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-09T09:15:39.497Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Honda CB Shine 125 BS6 2021",
+    "description": "2021 Honda Shine 125 in athletic blue, driven 17,900 km smoothly. Silent ACG start works perfectly and engine has never been opened. Genuine buyers can test ride near Bhawarkuan square.",
+    "price": 53480,
+    "citySlug": "indore",
+    "areaSlug": "bhawarkuan",
+    "areaHint": "Bhawarkuan",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Calvetty_Road%2C_Fort_Kochi%2C_India%2C_2_March_2019.jpg/960px-Calvetty_Road%2C_Fort_Kochi%2C_India%2C_2_March_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bajaj_Chetak_Scooter_in_Kukatpally_01.jpg/960px-Bajaj_Chetak_Scooter_in_Kukatpally_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8c/Bajaj_Chetak_Scooter_in_Kukatpally_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "created_at": "2026-12-01T11:55:28.361Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Yamaha FZ-S FI V3 Matte Blue",
+    "description": "4-year-old FZ-S V3 single-channel ABS, 24,500 km done. Super reliable and comfortable for long city rides with wide rear tyre grip. Serviced last week with fresh engine oil and air filter.",
+    "price": 72376,
+    "citySlug": "indore",
+    "areaSlug": "rajwada",
+    "areaHint": "Rajwada",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Yamaha_fz_s.JPG/960px-Yamaha_fz_s.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/%22Yamaha_fz_bike%22.JPG/960px-%22Yamaha_fz_bike%22.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-02T13:02:23.794Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Ather 450X Gen 3 Electric Scooter",
+    "description": "2023 Ather 450X with Pro Pack active, only 7,200 km driven in 18 months. Gives real-world 95 km range in Ride mode and comes with original fast home charger. Zero mechanical issues, selling as we got a second car.",
+    "price": 104159,
+    "citySlug": "indore",
+    "areaSlug": "saket",
+    "areaHint": "Saket",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Scooter_with_side_car_%28India%29.jpeg/960px-Scooter_with_side_car_%28India%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-25T22:32:19.725Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Ola S1 Pro Gen 2 Midnight Blue",
+    "description": "1.5 years old Ola S1 Pro Gen 2, 8,900 km on the clock with MoveOS updated. Battery health is 100 percent and easily crosses 120 km per charge. Clean body with floor mat and buddy step installed.",
+    "price": 102198,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": "Vijay Nagar",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Ola_S1_Pro.jpg/960px-Ola_S1_Pro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Ola_S1_Pro_2.jpg/960px-Ola_S1_Pro_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ola_S1_Pro_3.jpg/960px-Ola_S1_Pro_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-10-29T06:15:47.172Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Bajaj Platina 100 ES 2019",
+    "description": "2019 Bajaj Platina 100 Electric Start, 31,000 km driven by my father. Gives easily 65+ kmpl mileage and suspension is very soft on bad roads. All papers clear including fitness and insurance.",
+    "price": 32369,
+    "citySlug": "indore",
+    "areaSlug": "palasia",
+    "areaHint": "Palasia",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Gear_Box_Cover.jpg/960px-Gear_Box_Cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bajaj_Platina_110_cc.jpg/960px-Bajaj_Platina_110_cc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-10T07:34:01.429Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "TVS Ntorq 125 Race Edition Red",
+    "description": "2021 TVS Ntorq Race Edition with LED headlamp and Bluetooth console, 15,300 km done. Very punchy pickup and sporty exhaust note, always used Speed petrol. One small scratch on left panel, rest completely spotless.",
+    "price": 74368,
+    "citySlug": "indore",
+    "areaSlug": "bhawarkuan",
+    "areaHint": "Bhawarkuan",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/TVS_Ntorq_Red_Colour.jpg/960px-TVS_Ntorq_Red_Colour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Ntorq_125_backside.jpg/960px-Ntorq_125_backside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/TVS_Ntorq_125_red_1.jpg/960px-TVS_Ntorq_125_red_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-08T16:42:24.218Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Suzuki Gixxer SF 155 MotoGP Blue",
+    "description": "2020 Gixxer SF 155 faired bike in clean condition with 19,000 km driven. Great handling for city and highway both, and gets around 45 kmpl mileage. Valid third-party insurance and smart RC available.",
+    "price": 87310,
+    "citySlug": "indore",
+    "areaSlug": "rajwada",
+    "areaHint": "Rajwada",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/2021_Suzuki_Gixxer_SF_250_100th_Anniversary_MotoGP_Edition_01.jpg/960px-2021_Suzuki_Gixxer_SF_250_100th_Anniversary_MotoGP_Edition_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Osaka_Motor_Show_2015_%28136%29_-_Suzuki_GIXXER.JPG/960px-Osaka_Motor_Show_2015_%28136%29_-_Suzuki_GIXXER.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Suzuki_Gixxer_negra.jpg/960px-Suzuki_Gixxer_negra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-21T11:49:26.151Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Hero Xpulse 200 4V Rally White",
+    "description": "2022 Hero Xpulse 200 4V with 11,600 km done, never taken for hard off-roading. Comes with knuckle guards, luggage rack, and recently changed rear tyre. Perfect bike for Indore potholes and weekend trips.",
+    "price": 103966,
+    "citySlug": "indore",
+    "areaSlug": "saket",
+    "areaHint": "Saket",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Hero_Xpulse_200_2021_model.png/960px-Hero_Xpulse_200_2021_model.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e5/Modified_Xpulse_200V.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Hero_Xpulse_200_4V_Pro.jpg/960px-Hero_Xpulse_200_4V_Pro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-25T04:36:11.896Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Honda Dio DLX 2020 Sports Red",
+    "description": "2020 Honda Dio DLX digital meter model, driven 18,800 km by a college student. Engine is crisp, tyres are tubeless, and self-start works in one touch. Priced fairly for quick sale before semester ends.",
+    "price": 45447,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": "Vijay Nagar",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Honda_Dio_at_Bheemunipatnam.jpg/960px-Honda_Dio_at_Bheemunipatnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-04T18:08:26.963Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Jawa 42 Dual Tone 2021 BS6",
+    "description": "2021 Jawa 42 version 2.1 in Orion Red with alloy wheels and bar-end mirrors, 13,100 km done. Kept in covered parking and polished regularly, zero rust anywhere. Smooth dual-exhaust sound and valid insurance.",
+    "price": 138914,
+    "citySlug": "indore",
+    "areaSlug": "palasia",
+    "areaHint": "Palasia",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/28/Jawa_Minor_kabriolet_%28Pestr%C3%BD_t%C3%BDden_1937%2C_No._42%2C_p._20%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "created_at": "2026-11-21T21:09:07.147Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Bajaj Avenger Cruise 220 Black",
+    "description": "2020 Avenger 220 Cruise with backrest and big windshield, 23,400 km completed. Super comfortable riding posture for long commutes without back pain. Recently serviced, battery and rear tyre in good shape.",
+    "price": 84760,
+    "citySlug": "indore",
+    "areaSlug": "bhawarkuan",
+    "areaHint": "Bhawarkuan",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bajaj_Avenger_220_India_%28front_view%29.jpg/960px-Bajaj_Avenger_220_India_%28front_view%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ae/Bajaj_Avenger_220_India_%28front_view%29_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1f/Bajaj-Avenger-150-Street-bike-2-r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "created_at": "2026-12-09T18:38:14.038Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Hero Lectro C5 Electric Cycle",
+    "description": "2 years old Hero Lectro C5 pedal-assist e-cycle, barely ridden around 600 km total. Battery holds full charge and gives ~30 km range on throttle mode. Includes charger, mudguards, and heavy cable lock.",
+    "price": 18188,
+    "citySlug": "indore",
+    "areaSlug": "rajwada",
+    "areaHint": "Rajwada",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Scooter_with_a_car_%28India%29.jpeg/960px-Scooter_with_a_car_%28India%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Calvetty_Road%2C_Fort_Kochi%2C_India%2C_2_March_2019.jpg/960px-Calvetty_Road%2C_Fort_Kochi%2C_India%2C_2_March_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bajaj_Chetak_Scooter_in_Kukatpally_01.jpg/960px-Bajaj_Chetak_Scooter_in_Kukatpally_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-08T06:21:49.816Z",
+    "source": "generated"
+  },
+  {
+    "type": "product",
+    "subcategorySlug": "bikes",
+    "title": "Firefox Road Runner Pro D Hybrid Cycle",
+    "description": "1.5 years old Firefox 21-speed Shimano gear cycle with dual disc brakes and 700c tyres. Kept indoors and used only for morning fitness rides, no rust or chain issues. Selling with bottle cage and front LED light.",
+    "price": 14211,
+    "citySlug": "indore",
+    "areaSlug": "saket",
+    "areaHint": "Saket",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bajaj_Chetak_Scooter_in_Kukatpally_01.jpg/960px-Bajaj_Chetak_Scooter_in_Kukatpally_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-17T22:37:18.892Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Split & Window AC Service, Gas Refill & Repair",
+    "description": "Same-day doorstep AC servicing, jet pump cleaning, and R32/R410 gas refilling across Indore. 10 years experience with 30-day service warranty on spare parts. Call for inspection, no visiting charge if repaired.",
+    "price": 532,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": "Vijay Nagar",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/cd/Air_conditioning_and_refrigeration_repair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502254%29.jpg/960px-379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502254%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502255%29.jpg/960px-379th_ECES_HVAC_technicians_combat_rising_temperatures_%288502255%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-07T04:04:25.842Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Laptop Repair, SSD Upgrade & Motherboard Service",
+    "description": "Chip-level laptop repair for Dell, HP, Lenovo, and MacBook at transparent rates. Hinge repair, battery replacement, thermal paste service, and NVMe SSD upgrades done within 2 hours.",
+    "price": 592,
+    "citySlug": "indore",
+    "areaSlug": "palasia",
+    "areaHint": "Palasia",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Replacing_hardware_160210-F-KR223-021.jpg/960px-Replacing_hardware_160210-F-KR223-021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-18T11:36:56.493Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Mobile Screen & Battery Replacement (Doorstep)",
+    "description": "Broken smartphone display, charging port, or weak battery replaced in front of you in 45 minutes. Original quality spares for iPhone, Samsung, OnePlus, and Xiaomi with 3-month warranty.",
+    "price": 1230,
+    "citySlug": "indore",
+    "areaSlug": "rajwada",
+    "areaHint": "Rajwada",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/US_Navy_040831-N-7568S-002_Aviation_Electronics_Technician_2nd_Class_Kevin_Williams%2C_of_Decatur%2C_Ga.%2C_repairs_a_circuit_card_for_a_UPM-136_transponder.jpg/960px-US_Navy_040831-N-7568S-002_Aviation_Electronics_Technician_2nd_Class_Kevin_Williams%2C_of_Decatur%2C_Ga.%2C_repairs_a_circuit_card_for_a_UPM-136_transponder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/US_Navy_081202-N-6764G-093_Electronics_Technician_3rd_Class_Scott_Clark_repairs_a_circuit_board.jpg/960px-US_Navy_081202-N-6764G-093_Electronics_Technician_3rd_Class_Scott_Clark_repairs_a_circuit_board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/US_Navy_070129-N-3038W-073_Electronics_Technician_3rd_Class_Christopher_Ralph_makes_repairs_with_a_soldering_iron_on_a_circuit_board_in_the_micro-miniature_electronics_repair_shop.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-05T00:41:03.810Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Front-Load & Top-Load Washing Machine Repair",
+    "description": "Doorstep repair for LG, Samsung, Bosch, and Whirlpool washing machines. Drum noise, drain pump blockage, PCB fault, and spin issues fixed cleanly at home.",
+    "price": 378,
+    "citySlug": "indore",
+    "areaSlug": "saket",
+    "areaHint": "Saket",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Appliance_Doctors_Inc.JPG/960px-Appliance_Doctors_Inc.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-15T08:32:43.056Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Certified Electrician for Wiring, MCB & Fan Fitting",
+    "description": "Available for inverter connection, MCB box tripping, ceiling fan installation, geyser switch, and complete flat wiring checks. Quick response within 1 hour in nearby colonies.",
+    "price": 277,
+    "citySlug": "indore",
+    "areaSlug": "bhawarkuan",
+    "areaHint": "Bhawarkuan",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/US_Navy_081202-N-6764G-093_Electronics_Technician_3rd_Class_Scott_Clark_repairs_a_circuit_board.jpg/960px-US_Navy_081202-N-6764G-093_Electronics_Technician_3rd_Class_Scott_Clark_repairs_a_circuit_board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/US_Navy_070129-N-3038W-073_Electronics_Technician_3rd_Class_Christopher_Ralph_makes_repairs_with_a_soldering_iron_on_a_circuit_board_in_the_micro-miniature_electronics_repair_shop.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/US_Navy_050412-N-7279O-002_Aviation_Electronics_Technician_2nd_Class_Krisanna_Moyer_demonstrates_how_to_repair_a_loose_component_in_a_circuit_breaker.jpg/960px-US_Navy_050412-N-7279O-002_Aviation_Electronics_Technician_2nd_Class_Krisanna_Moyer_demonstrates_how_to_repair_a_loose_component_in_a_circuit_breaker.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-02T02:33:36.826Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "24x7 Plumber for Leakage, Tap & Bathroom Fitting",
+    "description": "All plumbing work including concealed pipe leakage, flush tank repair, washbasin installation, and overhead tank cleaning. Honest rates discussed upfront before starting work.",
+    "price": 371,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": "Vijay Nagar",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/US_Navy_070714-N-1994L-167_Aviation_Electronics_Technician_2nd_Class_Leslie_Sherrer_relieves_Aviation_Support_Equipment_Technician_Airman_Apprentice_Ivan_Vargas_as_nozzleman_during_repair_locker_training_aboard_USS_Bonhomme_Ric.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/US_Navy_040831-N-7568S-002_Aviation_Electronics_Technician_2nd_Class_Kevin_Williams%2C_of_Decatur%2C_Ga.%2C_repairs_a_circuit_card_for_a_UPM-136_transponder.jpg/960px-US_Navy_040831-N-7568S-002_Aviation_Electronics_Technician_2nd_Class_Kevin_Williams%2C_of_Decatur%2C_Ga.%2C_repairs_a_circuit_card_for_a_UPM-136_transponder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/US_Navy_081202-N-6764G-093_Electronics_Technician_3rd_Class_Scott_Clark_repairs_a_circuit_board.jpg/960px-US_Navy_081202-N-6764G-093_Electronics_Technician_3rd_Class_Scott_Clark_repairs_a_circuit_board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-12-08T18:45:03.085Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "RO Water Purifier Service & Filter Kit Change",
+    "description": "Complete RO + UV servicing with sediment, carbon, and membrane replacement for Kent, Aquaguard, and Pureit models. Free TDS water quality check included.",
+    "price": 488,
+    "citySlug": "indore",
+    "areaSlug": "palasia",
+    "areaHint": "Palasia",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/US_Navy_050412-N-7279O-002_Aviation_Electronics_Technician_2nd_Class_Krisanna_Moyer_demonstrates_how_to_repair_a_loose_component_in_a_circuit_breaker.jpg/960px-US_Navy_050412-N-7279O-002_Aviation_Electronics_Technician_2nd_Class_Krisanna_Moyer_demonstrates_how_to_repair_a_loose_component_in_a_circuit_breaker.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-15T13:44:49.385Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Refrigerator Cooling Fix & Compressor Replacement",
+    "description": "Single-door, double-door, and side-by-side fridge repair at your doorstep. Gas charging, thermostat replacement, and defrost timer issues solved same day.",
+    "price": 449,
+    "citySlug": "indore",
+    "areaSlug": "bhawarkuan",
+    "areaHint": "Bhawarkuan",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Seattle_City_Light_range_repair%2C_1960_%2852030653647%29.jpg/960px-Seattle_City_Light_range_repair%2C_1960_%2852030653647%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1d/Liam_Smith%27s_Appliance_Repairs_%5E_Sales_shop_in_Tywyn_-_geograph.org.uk_-_5166540.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "created_at": "2026-11-26T08:52:36.846Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Carpenter Service for Wardrobe, Door & Bed Repair",
+    "description": "Skilled carpenter available for modular kitchen hinges, sliding wardrobe channels, door lock fitting, and wooden bed assembly/disassembly while shifting house.",
+    "price": 426,
+    "citySlug": "indore",
+    "areaSlug": "saket",
+    "areaHint": "Saket",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/ab/John_Pydynkowski%2C_23k_gold_leaf_artist_woodcarver._photographed_at_his_studio%2C_inside%2C_%28pic%2Ca7o14%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Carpentry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "created_at": "2026-11-10T01:48:36.523Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Two-Wheeler Doorstep Servicing & Oil Change",
+    "description": "Full bike and scooter periodic service right at your parking spot—engine oil change, air filter cleaning, brake shoe adjustment, and chain lubrication in 60 minutes.",
+    "price": 594,
+    "citySlug": "indore",
+    "areaSlug": "vijay-nagar",
+    "areaHint": "Vijay Nagar",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/DFC_4703_A_mechanic_works_on_a_motorcycle_engine_on_the_workshop_floor_focused_on_repairing_the_bike_amid_tools_and_parts.jpg/960px-DFC_4703_A_mechanic_works_on_a_motorcycle_engine_on_the_workshop_floor_focused_on_repairing_the_bike_amid_tools_and_parts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-10-26T23:14:22.664Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "CCTV Camera Installation & DVR Setup (Home/Shop)",
+    "description": "HD and Wi-Fi CCTV camera installation with mobile live-view setup for homes, offices, and shops. Neat concealed cabling with 1-year installation support.",
+    "price": 1471,
+    "citySlug": "indore",
+    "areaSlug": "rajwada",
+    "areaHint": "Rajwada",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Video_Surveillance_System_installation.JPG/960px-Video_Surveillance_System_installation.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Video_Surveillance_Installation.jpg/960px-Video_Surveillance_Installation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-16T22:51:39.860Z",
+    "source": "generated"
+  },
+  {
+    "type": "service",
+    "subcategorySlug": "repairs",
+    "title": "Sofa, Carpet & Mattress Deep Steam Cleaning",
+    "description": "Professional foam shampooing and vacuum extraction for 5-seater fabric sofas, dining chairs, and mattresses. Removes stains and dust mites within 2 hours.",
+    "price": 852,
+    "citySlug": "indore",
+    "areaSlug": "palasia",
+    "areaHint": "Palasia",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/US_Navy_050412-N-7279O-002_Aviation_Electronics_Technician_2nd_Class_Krisanna_Moyer_demonstrates_how_to_repair_a_loose_component_in_a_circuit_breaker.jpg/960px-US_Navy_050412-N-7279O-002_Aviation_Electronics_Technician_2nd_Class_Krisanna_Moyer_demonstrates_how_to_repair_a_loose_component_in_a_circuit_breaker.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/US_Navy_070714-N-1994L-167_Aviation_Electronics_Technician_2nd_Class_Leslie_Sherrer_relieves_Aviation_Support_Equipment_Technician_Airman_Apprentice_Ivan_Vargas_as_nozzleman_during_repair_locker_training_aboard_USS_Bonhomme_Ric.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "created_at": "2026-11-07T22:48:47.136Z",
+    "source": "generated"
+  }
+]

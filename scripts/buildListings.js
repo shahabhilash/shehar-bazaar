@@ -505,10 +505,7 @@ async function loadGeneratedListings(validSubSlugs) {
       }
 
       const defaultType =
-        subcategorySlug === 'tutoring' ||
-        subcategorySlug === 'repairs' ||
-        subcategorySlug === 'full-time' ||
-        subcategorySlug === 'part-time'
+        subcategorySlug === 'tutoring' || subcategorySlug === 'repairs'
           ? 'service'
           : 'product';
 

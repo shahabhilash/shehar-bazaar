@@ -141,6 +141,26 @@ async function seedLocations() {
 
 async function seedCategories() {
   const catData = await readJson(path.join(ROOT_DIR, 'data', 'categories.json'));
+  const validSlugs = new Set(
+    catData.flatMap((c) => [c.slug, ...c.subcategories.map((s) => s.slug)])
+  );
+
+  // Remove obsolete categories (and cascading subcategories) not present in categories.json
+  const { data: existingCats, error: existingErr } = await supabase
+    .from('categories')
+    .select('id, slug');
+  if (existingErr) throw existingErr;
+  const obsoleteIds = (existingCats || [])
+    .filter((c) => !validSlugs.has(c.slug))
+    .map((c) => c.id);
+  if (obsoleteIds.length > 0) {
+    const { error: delCatErr } = await supabase
+      .from('categories')
+      .delete()
+      .in('id', obsoleteIds);
+    if (delCatErr) throw delCatErr;
+  }
+
   const subcategoryBySlug = new Map();
 
   for (const catInput of catData) {
@@ -337,10 +357,6 @@ async function main() {
     throw err;
   }
 
-  const citiesList = await seedLocations();
-  const subcategoryBySlug = await seedCategories();
-  const userIds = await ensureDemoUsers();
-
   // Delete existing listings first (favorites, reports, and events cascade automatically)
   const { error: delErr } = await supabase
     .from('listings')
@@ -348,6 +364,10 @@ async function main() {
     .neq('id', '00000000-0000-0000-0000-000000000000');
   if (delErr) throw delErr;
   console.log('Cleared existing listings (cascaded events/favorites/reports).');
+
+  const citiesList = await seedLocations();
+  const subcategoryBySlug = await seedCategories();
+  const userIds = await ensureDemoUsers();
 
   const { rows, cityTotals } = assignDemoQuotasAndBuildRows(
     readyItems,

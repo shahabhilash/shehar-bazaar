@@ -38,13 +38,5 @@
       { "name": "Sofas & Beds", "slug": "sofas-beds" },
       { "name": "Tables & Chairs", "slug": "tables-chairs" }
     ]
-  },
-  {
-    "name": "Jobs",
-    "slug": "jobs",
-    "subcategories": [
-      { "name": "Full-time", "slug": "full-time" },
-      { "name": "Part-time", "slug": "part-time" }
-    ]
   }
 ]

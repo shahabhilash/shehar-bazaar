@@ -24,8 +24,6 @@ const SUBCATEGORY_QUERIES = {
   repairs: 'electronics technician repair',
   'sofas-beds': 'modern sofa bed living room',
   'tables-chairs': 'wooden dining table chair',
-  'full-time': 'office desk laptop workspace',
-  'part-time': 'cafe barista counter',
 };
 
 const MODEL_QUERIES = {
