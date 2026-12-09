@@ -7,7 +7,8 @@ import ListingDetailPage from './pages/ListingDetailPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import PostPage from './pages/PostPage.jsx';
-import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import FavoritesPage from './pages/FavoritesPage.jsx';
+import MyListingsPage from './pages/MyListingsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 export default function App() {
@@ -25,24 +26,8 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/post" element={<PostPage />} />
-          <Route
-            path="/favorites"
-            element={
-              <PlaceholderPage
-                title="Favorites"
-                description="Your saved listings."
-              />
-            }
-          />
-          <Route
-            path="/my-listings"
-            element={
-              <PlaceholderPage
-                title="My Listings"
-                description="Manage your active, sold, and hidden ads."
-              />
-            }
-          />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/my-listings" element={<MyListingsPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

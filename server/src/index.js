@@ -4,6 +4,8 @@ import cors from 'cors';
 import locationsRouter from './routes/locations.js';
 import categoriesRouter from './routes/categories.js';
 import listingsRouter from './routes/listings.js';
+import favoritesRouter from './routes/favorites.js';
+import reportsRouter from './routes/reports.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -23,6 +25,8 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/locations', locationsRouter);
 app.use('/api/categories', categoriesRouter);
 app.use('/api/listings', listingsRouter);
+app.use('/api/favorites', favoritesRouter);
+app.use('/api/reports', reportsRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

@@ -50,6 +50,12 @@ const createListingSchema = z.object({
     .default([]),
 });
 
+const statusUpdateSchema = z.object({
+  status: z.enum(['active', 'sold', 'hidden']),
+});
+
+const uuidParamSchema = z.string().uuid('Invalid listing ID');
+
 function slugify(text) {
   return text
     .toLowerCase()
@@ -143,6 +149,21 @@ router.get('/', optionalAuth, validate(listQuerySchema, 'query'), async (req, re
   }
 });
 
+router.get('/mine', requireAuth, async (req, res, next) => {
+  try {
+    const { data, error } = await req.db
+      .from('listings')
+      .select(LISTING_SELECT)
+      .eq('user_id', req.user.id)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    res.json(data || []);
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/:slug', optionalAuth, async (req, res, next) => {
   try {
     const { slug } = req.params;
@@ -221,6 +242,56 @@ router.post('/', requireAuth, validate(createListingSchema), async (req, res, ne
 
     if (error) throw error;
     res.status(201).json(data);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch('/:id', requireAuth, validate(statusUpdateSchema), async (req, res, next) => {
+  try {
+    const parsedId = uuidParamSchema.safeParse(req.params.id);
+    if (!parsedId.success) {
+      return res.status(400).json({ error: parsedId.error.issues[0].message });
+    }
+
+    const { data, error } = await req.db
+      .from('listings')
+      .update({ status: req.body.status })
+      .eq('id', parsedId.data)
+      .eq('user_id', req.user.id)
+      .select('id, slug, status')
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) {
+      return res.status(404).json({ error: 'Listing not found' });
+    }
+    res.json(data);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/:id', requireAuth, async (req, res, next) => {
+  try {
+    const parsedId = uuidParamSchema.safeParse(req.params.id);
+    if (!parsedId.success) {
+      return res.status(400).json({ error: parsedId.error.issues[0].message });
+    }
+
+    const { data, error } = await req.db
+      .from('listings')
+      .delete()
+      .eq('id', parsedId.data)
+      .eq('user_id', req.user.id)
+      .select('id')
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) {
+      return res.status(404).json({ error: 'Listing not found' });
+    }
+    res.json({ deleted: true, id: data.id });
   } catch (err) {
     next(err);
   }

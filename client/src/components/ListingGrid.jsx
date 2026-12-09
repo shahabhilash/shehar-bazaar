@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { formatINR, timeAgo } from '../lib/format.js';
+import FavoriteButton from './FavoriteButton.jsx';
 
 export function ListingGridSkeleton({ count = 8 }) {
   return (
@@ -21,7 +22,12 @@ export function ListingGridSkeleton({ count = 8 }) {
   );
 }
 
-export default function ListingGrid({ listings = [], loading = false, skeletonCount = 8 }) {
+export default function ListingGrid({
+  listings = [],
+  loading = false,
+  skeletonCount = 8,
+  emptyMessage = 'No listings here yet. Be the first to post!',
+}) {
   if (loading) {
     return <ListingGridSkeleton count={skeletonCount} />;
   }
@@ -29,9 +35,7 @@ export default function ListingGrid({ listings = [], loading = false, skeletonCo
   if (!listings.length) {
     return (
       <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
-        <p className="text-base font-medium text-slate-700">
-          No listings here yet. Be the first to post!
-        </p>
+        <p className="text-base font-medium text-slate-700">{emptyMessage}</p>
         <Link
           to="/post"
           className="mt-4 inline-block px-4 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 transition-colors"
@@ -75,6 +79,7 @@ export default function ListingGrid({ listings = [], loading = false, skeletonCo
                   Service
                 </span>
               )}
+              <FavoriteButton listing={item} className="absolute top-2 right-2" />
             </div>
 
             <div className="p-4 flex-1 flex flex-col justify-between gap-2">

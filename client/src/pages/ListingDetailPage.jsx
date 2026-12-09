@@ -5,6 +5,8 @@ import { api } from '../lib/api.js';
 import { formatINR, timeAgo } from '../lib/format.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
+import FavoriteButton from '../components/FavoriteButton.jsx';
+import ReportDialog from '../components/ReportDialog.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 
 export default function ListingDetailPage() {
@@ -186,7 +188,10 @@ export default function ListingDetailPage() {
 
         <aside className="space-y-4">
           <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <p className="text-3xl font-bold text-slate-900">{formatINR(listing.price)}</p>
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-3xl font-bold text-slate-900">{formatINR(listing.price)}</p>
+              <FavoriteButton listing={listing} />
+            </div>
             <h1 className="mt-2 text-xl font-semibold text-slate-900">{listing.title}</h1>
 
             <div className="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-sm text-slate-600">
@@ -238,6 +243,8 @@ export default function ListingDetailPage() {
               )}
             </div>
           </div>
+
+          <ReportDialog listingId={listing.id} />
         </aside>
       </div>
     </>
