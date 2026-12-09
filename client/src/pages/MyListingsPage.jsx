@@ -71,16 +71,16 @@ export default function MyListingsPage() {
         <title>My Listings | Shehar Bazaar</title>
       </Helmet>
 
-      <div className="flex items-center justify-between gap-4 mb-6">
+      <div className="animate-fade-up flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">My Listings</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">My Listings</h1>
           <p className="mt-1 text-sm text-slate-600">
             Manage your active, sold, and hidden ads.
           </p>
         </div>
         <Link
           to="/post"
-          className="px-4 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 transition-colors"
+          className="px-4 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 active:scale-95 transition-all shadow-xs"
         >
           + Post an Ad
         </Link>
@@ -93,26 +93,26 @@ export default function MyListingsPage() {
       )}
 
       {loading ? (
-        <div className="space-y-3 animate-pulse">
+        <div className="space-y-3">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="h-24 bg-slate-200 rounded-xl" />
+            <div key={n} className="h-24 animate-shimmer rounded-2xl" />
           ))}
         </div>
       ) : listings.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
-          <p className="text-base font-medium text-slate-700">
+        <div className="animate-fade-up bg-white border border-slate-200 rounded-2xl p-10 text-center">
+          <p className="text-base font-semibold text-slate-700">
             You have not posted any listings yet.
           </p>
           <Link
             to="/post"
-            className="mt-4 inline-block px-4 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700"
+            className="mt-4 inline-block px-5 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition-colors"
           >
             Post your first ad
           </Link>
         </div>
       ) : (
         <div className="space-y-3">
-          {listings.map((item) => {
+          {listings.map((item, idx) => {
             const isBusy = busyId === item.id;
             const isConfirming = confirmDeleteId === item.id;
             const image = item.images?.[0];
@@ -120,7 +120,8 @@ export default function MyListingsPage() {
             return (
               <div
                 key={item.id}
-                className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                style={{ animationDelay: `${Math.min(idx, 6) * 40}ms` }}
+                className="animate-fade-up bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-slate-300 transition-colors shadow-2xs"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="w-20 h-16 rounded-lg bg-slate-100 overflow-hidden shrink-0">

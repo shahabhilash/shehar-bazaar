@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useFavorites } from '../context/FavoritesContext.jsx';
@@ -7,6 +8,7 @@ export default function FavoriteButton({ listing, className = '' }) {
   const { isFavorited, toggleFavorite } = useFavorites();
   const navigate = useNavigate();
   const location = useLocation();
+  const [popping, setPopping] = useState(false);
 
   const listingId = typeof listing === 'string' ? listing : listing?.id;
   const saved = listingId ? isFavorited(listingId) : false;
@@ -19,6 +21,9 @@ export default function FavoriteButton({ listing, className = '' }) {
       navigate('/login', { state: { from: location } });
       return;
     }
+
+    setPopping(true);
+    setTimeout(() => setPopping(false), 360);
 
     try {
       await toggleFavorite(listing);
@@ -33,9 +38,9 @@ export default function FavoriteButton({ listing, className = '' }) {
       onClick={handleClick}
       aria-label={saved ? 'Remove from favorites' : 'Save to favorites'}
       title={saved ? 'Remove from favorites' : 'Save to favorites'}
-      className={`p-2 rounded-full bg-white/90 hover:bg-white shadow-xs border border-slate-200 transition-colors cursor-pointer ${
-        saved ? 'text-rose-600' : 'text-slate-500 hover:text-rose-500'
-      } ${className}`}
+      className={`p-2 rounded-full bg-white/90 backdrop-blur-xs hover:bg-white shadow-sm border border-slate-200/80 transition-all active:scale-90 cursor-pointer ${
+        saved ? 'text-rose-600 border-rose-200' : 'text-slate-500 hover:text-rose-500'
+      } ${popping ? 'animate-heart-pop' : ''} ${className}`}
     >
       <svg
         className="w-4 h-4"

@@ -66,19 +66,19 @@ export default function ReportDialog({ listingId }) {
       <button
         type="button"
         onClick={handleOpen}
-        className="w-full py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-600 hover:text-red-600 hover:border-red-300 transition-colors cursor-pointer"
+        className="w-full py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-600 hover:text-red-600 hover:border-red-300 active:scale-98 transition-all cursor-pointer"
       >
         Report this ad
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="report-dialog-title"
         >
-          <div className="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 shadow-lg">
+          <div className="animate-scale-in bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
             <div className="flex items-center justify-between">
               <h2 id="report-dialog-title" className="text-lg font-bold text-slate-900">
                 Report Listing

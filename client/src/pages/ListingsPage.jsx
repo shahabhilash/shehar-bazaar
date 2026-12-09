@@ -19,6 +19,7 @@ export default function ListingsPage() {
 
   const [minInput, setMinInput] = useState(minPriceParam);
   const [maxInput, setMaxInput] = useState(maxPriceParam);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [categories, setCategories] = useState([]);
   const [listings, setListings] = useState([]);
@@ -154,6 +155,7 @@ export default function ListingsPage() {
   function handleResetFilters() {
     setMinInput('');
     setMaxInput('');
+    setError('');
     setSearchParams({});
   }
 
@@ -187,6 +189,10 @@ export default function ListingsPage() {
     breadcrumbs.push({ label: subName });
   }
 
+  const hasActiveFilters = Boolean(
+    subcategory || minPriceParam || maxPriceParam || sort !== 'newest'
+  );
+
   return (
     <>
       <Helmet>
@@ -195,18 +201,36 @@ export default function ListingsPage() {
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+      <div className="animate-fade-up flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 capitalize">{pageHeading}</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 capitalize tracking-tight">
+            {pageHeading}
+          </h1>
           {!loading && (
-            <p className="text-sm text-slate-500 mt-0.5">
-              {total} {total === 1 ? 'listing' : 'listings'} found
+            <p className="text-sm text-slate-500 mt-1">
+              {total} {total === 1 ? 'listing' : 'listings'} available
             </p>
           )}
         </div>
+
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((prev) => !prev)}
+          className="sm:hidden inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 active:scale-95 transition-all self-start"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h18M6 12h12m-9 8h6" />
+          </svg>
+          {filtersOpen ? 'Hide Filters' : 'Filters & Sort'}
+          {hasActiveFilters && <span className="w-2 h-2 rounded-full bg-teal-600" />}
+        </button>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl p-4 mb-6 shadow-xs">
+      <div
+        className={`${
+          filtersOpen ? 'block animate-fade-up' : 'hidden'
+        } sm:block bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 mb-6 shadow-xs`}
+      >
         <div className="flex flex-col lg:flex-row lg:items-end gap-3 justify-between">
           <form
             onSubmit={handlePriceSubmit}
@@ -215,7 +239,7 @@ export default function ListingsPage() {
             <div>
               <label
                 htmlFor="filter-sub"
-                className="block text-xs font-medium text-slate-600 mb-1"
+                className="block text-xs font-semibold text-slate-600 mb-1"
               >
                 Subcategory
               </label>
@@ -223,7 +247,7 @@ export default function ListingsPage() {
                 id="filter-sub"
                 value={subcategory}
                 onChange={(e) => updateParams({ subcategory: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
               >
                 <option value="">All subcategories</option>
                 {subcategoryOptions.map((sub) => (
@@ -237,7 +261,7 @@ export default function ListingsPage() {
             <div>
               <label
                 htmlFor="filter-min"
-                className="block text-xs font-medium text-slate-600 mb-1"
+                className="block text-xs font-semibold text-slate-600 mb-1"
               >
                 Min Price (₹)
               </label>
@@ -248,14 +272,14 @@ export default function ListingsPage() {
                 value={minInput}
                 onChange={(e) => setMinInput(e.target.value)}
                 placeholder="0"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
 
             <div>
               <label
                 htmlFor="filter-max"
-                className="block text-xs font-medium text-slate-600 mb-1"
+                className="block text-xs font-semibold text-slate-600 mb-1"
               >
                 Max Price (₹)
               </label>
@@ -266,22 +290,22 @@ export default function ListingsPage() {
                 value={maxInput}
                 onChange={(e) => setMaxInput(e.target.value)}
                 placeholder="Any"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
 
             <div className="flex items-end gap-2">
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 active:scale-95 transition-all cursor-pointer"
               >
                 Apply
               </button>
-              {(subcategory || minPriceParam || maxPriceParam || sort !== 'newest') && (
+              {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -290,14 +314,14 @@ export default function ListingsPage() {
           </form>
 
           <div className="sm:w-48">
-            <label htmlFor="sort-select" className="block text-xs font-medium text-slate-600 mb-1">
+            <label htmlFor="sort-select" className="block text-xs font-semibold text-slate-600 mb-1">
               Sort by
             </label>
             <select
               id="sort-select"
               value={sort}
               onChange={(e) => updateParams({ sort: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
             >
               <option value="newest">Newest first</option>
               <option value="price_asc">Price: Low to High</option>
@@ -308,7 +332,7 @@ export default function ListingsPage() {
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+        <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -321,20 +345,20 @@ export default function ListingsPage() {
             type="button"
             disabled={page <= 1}
             onClick={() => updateParams({ page: page - 1 }, false)}
-            className="px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 active:scale-95 disabled:opacity-40 transition-all cursor-pointer disabled:cursor-not-allowed"
           >
-            Prev
+            &larr; Prev
           </button>
-          <span className="text-sm text-slate-600">
+          <span className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-600">
             Page {page} of {totalPages}
           </span>
           <button
             type="button"
             disabled={page >= totalPages}
             onClick={() => updateParams({ page: page + 1 }, false)}
-            className="px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 active:scale-95 disabled:opacity-40 transition-all cursor-pointer disabled:cursor-not-allowed"
           >
-            Next
+            Next &rarr;
           </button>
         </div>
       )}

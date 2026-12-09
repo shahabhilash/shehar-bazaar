@@ -83,14 +83,14 @@ export default function ListingDetailPage() {
 
   if (loading) {
     return (
-      <div className="animate-pulse grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
-          <div className="aspect-[16/10] bg-slate-200 rounded-xl" />
-          <div className="h-32 bg-slate-200 rounded-xl" />
+          <div className="aspect-[16/10] animate-shimmer rounded-2xl" />
+          <div className="h-36 animate-shimmer rounded-2xl" />
         </div>
         <div className="space-y-4">
-          <div className="h-44 bg-slate-200 rounded-xl" />
-          <div className="h-36 bg-slate-200 rounded-xl" />
+          <div className="h-44 animate-shimmer rounded-2xl" />
+          <div className="h-36 animate-shimmer rounded-2xl" />
         </div>
       </div>
     );
@@ -107,7 +107,7 @@ export default function ListingDetailPage() {
 
   if (error || !listing) {
     return (
-      <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+      <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-sm text-red-700">
         {error || 'Unable to display listing.'}
       </div>
     );
@@ -158,18 +158,45 @@ export default function ListingDetailPage() {
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div className="aspect-[16/10] bg-slate-100 flex items-center justify-center">
+      <div className="animate-fade-up grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div className="lg:col-span-2 space-y-5">
+          <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
+            <div className="relative aspect-[16/10] bg-slate-900/5 flex items-center justify-center">
               {mainImage ? (
                 <img
+                  key={mainImage}
                   src={mainImage}
                   alt={listing.title}
-                  className="w-full h-full object-contain bg-slate-950/5"
+                  className="animate-scale-in w-full h-full object-contain"
                 />
               ) : (
                 <span className="text-sm text-slate-400">No photos provided</span>
+              )}
+
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous image"
+                    onClick={() =>
+                      setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length)
+                    }
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center text-slate-700 active:scale-90 transition-all cursor-pointer"
+                  >
+                    &lsaquo;
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next image"
+                    onClick={() => setActiveImageIdx((prev) => (prev + 1) % images.length)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center text-slate-700 active:scale-90 transition-all cursor-pointer"
+                  >
+                    &rsaquo;
+                  </button>
+                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-xs font-medium">
+                    {activeImageIdx + 1} / {images.length}
+                  </span>
+                </>
               )}
             </div>
 
@@ -180,8 +207,10 @@ export default function ListingDetailPage() {
                     key={`${imgUrl}-${idx}`}
                     type="button"
                     onClick={() => setActiveImageIdx(idx)}
-                    className={`w-20 h-16 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
-                      idx === activeImageIdx ? 'border-teal-600' : 'border-transparent opacity-75'
+                    className={`w-20 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
+                      idx === activeImageIdx
+                        ? 'border-teal-600 scale-102 shadow-xs'
+                        : 'border-transparent opacity-70 hover:opacity-100'
                     }`}
                   >
                     <img src={imgUrl} alt="" className="w-full h-full object-cover" />
@@ -191,9 +220,9 @@ export default function ListingDetailPage() {
             )}
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs">
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 text-xs font-medium capitalize">
+              <span className="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold capitalize">
                 {listing.type}
               </span>
               {listing.category && listing.subcategory && (
@@ -202,26 +231,30 @@ export default function ListingDetailPage() {
                 </span>
               )}
               {listing.status !== 'active' && (
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-medium uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold uppercase">
                   {listing.status}
                 </span>
               )}
             </div>
 
-            <h2 className="text-lg font-semibold text-slate-900">Description</h2>
-            <p className="mt-2 text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+            <h2 className="text-lg font-bold text-slate-900">Description</h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
               {listing.description}
             </p>
           </div>
         </div>
 
-        <aside className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <aside className="space-y-4 lg:sticky lg:top-22">
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs">
             <div className="flex items-start justify-between gap-3">
-              <p className="text-3xl font-bold text-slate-900">{formatINR(listing.price)}</p>
+              <p className="text-3xl font-extrabold text-slate-900 tracking-tight">
+                {formatINR(listing.price)}
+              </p>
               <FavoriteButton listing={listing} />
             </div>
-            <h1 className="mt-2 text-xl font-semibold text-slate-900">{listing.title}</h1>
+            <h1 className="mt-2 text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+              {listing.title}
+            </h1>
 
             <div className="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-sm text-slate-600">
               <p>{fullLocation}</p>
@@ -229,14 +262,14 @@ export default function ListingDetailPage() {
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <h2 className="text-sm font-semibold text-slate-900">Seller Information</h2>
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs">
+            <h2 className="text-sm font-bold text-slate-900">Seller Information</h2>
             <div className="mt-3 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-teal-100 text-teal-700 font-bold flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 text-white font-bold flex items-center justify-center shadow-2xs">
                 S
               </div>
               <div>
-                <p className="text-sm font-medium text-slate-900">
+                <p className="text-sm font-semibold text-slate-900">
                   {listing.seller?.label || 'Verified Seller'}
                 </p>
                 <p className="text-xs text-slate-500">Shehar Bazaar Member</p>
@@ -246,9 +279,9 @@ export default function ListingDetailPage() {
             <div className="mt-4">
               {user ? (
                 showPhone ? (
-                  <div className="p-3 rounded-lg bg-teal-50 border border-teal-200 text-center">
-                    <p className="text-xs text-teal-700 font-medium">Seller Phone</p>
-                    <p className="mt-0.5 text-base font-bold text-teal-900">
+                  <div className="animate-scale-in p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-center">
+                    <p className="text-xs text-teal-700 font-semibold">Seller Phone</p>
+                    <p className="mt-0.5 text-base font-extrabold text-teal-900 tracking-wide">
                       {listing.seller?.phone || '+91 98765 43210'}
                     </p>
                   </div>
@@ -256,7 +289,7 @@ export default function ListingDetailPage() {
                   <button
                     type="button"
                     onClick={handleContactClick}
-                    className="w-full py-2.5 rounded-lg bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition-colors cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 active:scale-98 transition-all shadow-xs cursor-pointer"
                   >
                     Contact Seller
                   </button>
@@ -265,7 +298,7 @@ export default function ListingDetailPage() {
                 <Link
                   to="/login"
                   state={{ from: location }}
-                  className="block w-full text-center py-2.5 rounded-lg border border-teal-600 text-teal-700 text-sm font-semibold hover:bg-teal-50 transition-colors"
+                  className="block w-full text-center py-2.5 rounded-xl border border-teal-600 text-teal-700 text-sm font-semibold hover:bg-teal-50 transition-colors"
                 >
                   Login to Contact Seller
                 </Link>

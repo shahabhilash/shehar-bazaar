@@ -11,8 +11,8 @@ export default function FavoritesPage() {
         <title>Favorites | Shehar Bazaar</title>
       </Helmet>
 
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Favorites</h1>
+      <div className="animate-fade-up mb-6">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Favorites</h1>
         <p className="mt-1 text-sm text-slate-600">
           Ads you have saved for later.
         </p>

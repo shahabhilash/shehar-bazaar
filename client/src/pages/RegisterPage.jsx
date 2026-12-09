@@ -43,8 +43,8 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-8 bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Create your account</h1>
+    <div className="animate-fade-up max-w-md mx-auto mt-6 sm:mt-10 bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-7 shadow-sm">
+      <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Create your account</h1>
       <p className="mt-1 text-sm text-slate-600">Join Shehar Bazaar to buy and sell locally.</p>
 
       {error && (

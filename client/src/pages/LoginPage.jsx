@@ -29,8 +29,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-8 bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Welcome back</h1>
+    <div className="animate-fade-up max-w-md mx-auto mt-6 sm:mt-10 bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-7 shadow-sm">
+      <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Welcome back</h1>
       <p className="mt-1 text-sm text-slate-600">Login to manage your ads and favorites.</p>
 
       {error && (
