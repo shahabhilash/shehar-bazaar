@@ -9,59 +9,110 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(ROOT_DIR, '.env') });
 
-const PEXELS_API_KEY = process.env.PEXELS_API_KEY;
-if (!PEXELS_API_KEY) {
-  console.error('Missing PEXELS_API_KEY in root .env');
-  process.exit(1);
-}
-
+const PEXELS_API_KEY = process.env.PEXELS_API_KEY || '';
 const FORCE_REFRESH = process.argv.includes('--refresh');
 const OUTPUT_PATH = path.join(ROOT_DIR, 'data', 'image_pool.json');
 
-// Default Pexels queries per subcategory slug
 const SUBCATEGORY_QUERIES = {
-  bikes: 'motorcycle scooter india street',
-  cars: 'hatchback sedan car parked',
-  mobiles: 'smartphone mobile phone hand',
-  laptops: 'laptop computer desk workspace',
-  'for-rent': 'modern apartment living room interior',
-  'for-sale': 'residential house building exterior',
-  tutoring: 'student tutor study notebook desk',
-  repairs: 'technician repair tools electronics',
-  'sofas-beds': 'modern sofa bed bedroom furniture',
-  'tables-chairs': 'wooden dining table chair interior',
-  'full-time': 'office team meeting laptop workspace',
-  'part-time': 'delivery rider cafe barista work',
+  bikes: 'motorcycle scooter india',
+  cars: 'hatchback sedan car india',
+  mobiles: 'smartphone mobile phone',
+  laptops: 'laptop computer desk',
+  'for-rent': 'apartment living room interior',
+  'for-sale': 'residential apartment building',
+  tutoring: 'student studying notebook desk',
+  repairs: 'electronics technician repair',
+  'sofas-beds': 'modern sofa bed living room',
+  'tables-chairs': 'wooden dining table chair',
+  'full-time': 'office desk laptop workspace',
+  'part-time': 'cafe barista counter',
 };
 
-// Popular make/model & topic queries cached per subcategory for closer image matches
 const MODEL_QUERIES = {
   bikes: [
-    'royal enfield',
-    'honda activa scooter',
-    'bajaj pulsar motorcycle',
-    'yamaha sports bike',
-    'bicycle cycle',
+    'royal enfield classic 350',
+    'royal enfield meteor 350',
+    'honda activa',
+    'bajaj pulsar ns200',
+    'tvs apache rtr',
+    'hero splendor plus',
+    'yamaha r15',
+    'suzuki access 125',
+    'ktm duke 200',
+    'tvs jupiter',
+    'bajaj dominar 400',
+    'hero passion pro',
+    'honda shine',
+    'yamaha fz',
+    'ather 450x',
+    'ola s1 pro',
+    'bajaj platina',
+    'tvs ntorq 125',
+    'suzuki gixxer',
+    'hero xpulse 200',
+    'honda dio',
+    'jawa 42',
+    'bajaj avenger',
+    'electric bicycle',
+    'hybrid bicycle',
   ],
-  cars: [
-    'maruti swift hatchback',
-    'hyundai i20 car',
-    'honda city sedan',
-    'tata suv car',
-  ],
-  mobiles: ['iphone smartphone', 'samsung galaxy phone', 'android smartphone'],
-  laptops: ['macbook laptop', 'dell hp laptop', 'gaming laptop'],
-  'for-rent': ['1bhk apartment bedroom', 'furnished flat living room'],
-  'for-sale': ['apartment building exterior', 'independent house'],
-  tutoring: ['math tutor notebook', 'guitar music lesson', 'python coding laptop'],
-  repairs: ['air conditioner repair', 'plumber wrench repair', 'laptop repair'],
-  'sofas-beds': ['wooden double bed', 'fabric sofa living room'],
-  'tables-chairs': ['wooden study table', 'office ergonomic chair'],
+  cars: ['maruti swift', 'hyundai i20', 'honda city', 'tata nexon'],
+  mobiles: ['apple iphone', 'samsung galaxy', 'oneplus smartphone'],
+  laptops: ['macbook pro', 'dell xps laptop', 'lenovo thinkpad'],
 };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function fetchPexelsUrls(query, perPage = 15) {
+async function fetchWikimediaUrls(query, limit = 6) {
+  const url = new URL('https://commons.wikimedia.org/w/api.php');
+  url.searchParams.set('action', 'query');
+  url.searchParams.set('generator', 'search');
+  url.searchParams.set('gsrnamespace', '6');
+  url.searchParams.set('gsrsearch', `${query} filetype:bitmap`);
+  url.searchParams.set('gsrlimit', String(Math.max(limit * 2, 10)));
+  url.searchParams.set('prop', 'imageinfo');
+  url.searchParams.set('iiprop', 'url|mime');
+  url.searchParams.set('iiurlwidth', '640');
+  url.searchParams.set('format', 'json');
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'SheharBazaarSeeder/1.0 (https://github.com/shahabhilash/shehar-bazaar)',
+      },
+    });
+    if (res.status === 429) {
+      const waitSec = Number(res.headers.get('retry-after')) || (attempt + 1) * 4;
+      await sleep(waitSec * 1000);
+      continue;
+    }
+    if (!res.ok) {
+      throw new Error(`Wikimedia API ${res.status} for "${query}"`);
+    }
+
+    const data = await res.json();
+    const pages = Object.values(data.query?.pages || {});
+    const urls = [];
+
+    for (const page of pages) {
+      const title = String(page.title || '').toLowerCase();
+      if (/logo|icon|flag|map|diagram|emblem|badge|svg|accident|crash|damaged/.test(title)) continue;
+      const info = page.imageinfo?.[0];
+      if (!info) continue;
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(info.mime)) continue;
+      const imgUrl = info.thumburl || info.url;
+      if (imgUrl) urls.push(imgUrl);
+      if (urls.length >= limit) break;
+    }
+
+    return urls;
+  }
+
+  console.warn(`Rate-limited on "${query}", skipping for now.`);
+  return [];
+}
+
+async function fetchPexelsUrls(query, perPage = 12) {
   const url = new URL('https://api.pexels.com/v1/search');
   url.searchParams.set('query', query);
   url.searchParams.set('per_page', String(perPage));
@@ -70,16 +121,22 @@ async function fetchPexelsUrls(query, perPage = 15) {
   const res = await fetch(url, {
     headers: { Authorization: PEXELS_API_KEY },
   });
-
   if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Pexels API ${res.status} for "${query}": ${body}`);
+    throw new Error(`Pexels API ${res.status} for "${query}"`);
   }
-
   const data = await res.json();
-  return (data.photos || [])
-    .map((p) => p.src?.medium || p.src?.large)
-    .filter(Boolean);
+  return (data.photos || []).map((p) => p.src?.medium || p.src?.large).filter(Boolean);
+}
+
+async function fetchImagesForQuery(query, preferWikimedia = false) {
+  if (preferWikimedia || !PEXELS_API_KEY) {
+    const wikiUrls = await fetchWikimediaUrls(query, 5);
+    if (wikiUrls.length > 0) return wikiUrls;
+  }
+  if (PEXELS_API_KEY) {
+    return fetchPexelsUrls(query, 10);
+  }
+  return [];
 }
 
 async function collectGeneratedQueries() {
@@ -101,7 +158,7 @@ async function collectGeneratedQueries() {
       if (!item.imageQuery) continue;
       const sub = (item.subcategorySlug || item.subcategory || fallbackSub).toLowerCase();
       if (!extra[sub]) extra[sub] = new Set();
-      if (extra[sub].size < 12) {
+      if (extra[sub].size < 15) {
         extra[sub].add(item.imageQuery.trim().toLowerCase());
       }
     }
@@ -127,6 +184,12 @@ async function main() {
   const pool = { ...existing };
   let apiCalls = 0;
 
+  console.log(
+    PEXELS_API_KEY
+      ? 'Using Wikimedia Commons for exact models + Pexels for general queries.'
+      : 'No PEXELS_API_KEY set; using Wikimedia Commons (free, no key required).'
+  );
+
   for (const cat of categories) {
     for (const sub of cat.subcategories) {
       const slug = sub.slug;
@@ -136,11 +199,14 @@ async function main() {
       if (!entry._default?.length) {
         const defaultQuery = SUBCATEGORY_QUERIES[slug] || `${sub.name} ${cat.name}`;
         console.log(`Fetching default pool for "${slug}" (${defaultQuery})...`);
-        entry._default = await fetchPexelsUrls(defaultQuery, 20);
+        entry._default = await fetchImagesForQuery(defaultQuery, false);
         apiCalls += 1;
-        await sleep(180);
+        pool[slug] = entry;
+        await fs.writeFile(OUTPUT_PATH, JSON.stringify(pool, null, 2));
+        await sleep(PEXELS_API_KEY ? 180 : 900);
       }
 
+      const isVehicleOrTech = ['bikes', 'cars', 'mobiles', 'laptops'].includes(slug);
       const qList = new Set([
         ...(MODEL_QUERIES[slug] || []),
         ...(generatedQueries[slug] ? [...generatedQueries[slug]] : []),
@@ -148,10 +214,15 @@ async function main() {
 
       for (const q of qList) {
         if (entry.queries[q]?.length) continue;
-        console.log(`Fetching query "${q}" for "${slug}"...`);
-        entry.queries[q] = await fetchPexelsUrls(q, 8);
+        console.log(`Fetching "${q}" for "${slug}"...`);
+        const urls = await fetchImagesForQuery(q, isVehicleOrTech);
+        if (urls.length) {
+          entry.queries[q] = urls;
+          pool[slug] = entry;
+          await fs.writeFile(OUTPUT_PATH, JSON.stringify(pool, null, 2));
+        }
         apiCalls += 1;
-        await sleep(180);
+        await sleep(PEXELS_API_KEY && !isVehicleOrTech ? 180 : 900);
       }
 
       pool[slug] = entry;
@@ -160,7 +231,7 @@ async function main() {
 
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(pool, null, 2));
   console.log(
-    `Saved data/image_pool.json (${Object.keys(pool).length} subcategories, ${apiCalls} Pexels API calls).`
+    `Saved data/image_pool.json (${Object.keys(pool).length} subcategories, ${apiCalls} requests).`
   );
 }
 

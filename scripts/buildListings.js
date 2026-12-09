@@ -405,8 +405,10 @@ async function loadKaggleListings() {
 
 function mapDummyJsonSubcategory(item) {
   const cat = String(item.category || '').toLowerCase();
-  if (cat === 'smartphones') return 'mobiles';
+  if (cat === 'smartphones' || cat === 'tablets') return 'mobiles';
   if (cat === 'laptops') return 'laptops';
+  if (cat === 'motorcycle') return 'bikes';
+  if (cat === 'vehicle') return 'cars';
   if (cat === 'furniture') {
     const text = `${item.title || ''} ${item.description || ''}`;
     if (/sofa|bed|couch|mattress/i.test(text)) return 'sofas-beds';
@@ -542,11 +544,15 @@ function pickImagesFromPool(item, imagePool) {
   if (hintLower && queryMap[hintLower]?.length) {
     preferred = queryMap[hintLower];
   } else {
-    for (const [qKey, urls] of Object.entries(queryMap)) {
-      if (urls?.length && (titleLower.includes(qKey) || (hintLower && hintLower.includes(qKey)))) {
-        preferred = urls;
-        break;
-      }
+    // Prefer the longest matching cached make/model query (e.g. "royal enfield classic 350")
+    const matches = Object.entries(queryMap)
+      .filter(
+        ([qKey, urls]) =>
+          urls?.length && (titleLower.includes(qKey) || (hintLower && hintLower.includes(qKey)))
+      )
+      .sort((a, b) => b[0].length - a[0].length);
+    if (matches.length > 0) {
+      preferred = matches[0][1];
     }
   }
 
