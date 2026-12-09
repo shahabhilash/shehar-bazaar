@@ -1,19 +1,33 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import locationsRouter from './routes/locations.js';
+import categoriesRouter from './routes/categories.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
+const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+    origin: clientOrigin,
   })
 );
 app.use(express.json());
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
+});
+
+app.use('/api/locations', locationsRouter);
+app.use('/api/categories', categoriesRouter);
+
+app.use((err, _req, res, _next) => {
+  console.error(err);
+  const status = err.status || 500;
+  res.status(status).json({
+    error: err.message || 'Internal server error',
+  });
 });
 
 app.listen(port, () => {
