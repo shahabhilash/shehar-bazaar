@@ -61,6 +61,7 @@ export function FavoritesProvider({ children }) {
         await api.delete(`/api/favorites/${listingId}`);
       } else {
         await api.post(`/api/favorites/${listingId}`);
+        api.post('/api/events', { listingId, type: 'favorite' }).catch(() => {});
       }
     } catch (err) {
       // Roll back on failure

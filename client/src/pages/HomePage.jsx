@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import ListingGrid from '../components/ListingGrid.jsx';
+import RecommendationRow from '../components/RecommendationRow.jsx';
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -10,6 +11,9 @@ export default function HomePage() {
   const [categories, setCategories] = useState([]);
   const [cities, setCities] = useState([]);
   const [latest, setLatest] = useState([]);
+  const [trendingCity, setTrendingCity] = useState(null);
+  const [trending, setTrending] = useState([]);
+  const [trendingLoading, setTrendingLoading] = useState(true);
   const [selectedCity, setSelectedCity] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -23,12 +27,30 @@ export default function HomePage() {
     ])
       .then(([catRes, cityRes, listRes]) => {
         if (!active) return;
+        const loadedCities = cityRes.data || [];
         setCategories(catRes.data || []);
-        setCities(cityRes.data || []);
+        setCities(loadedCities);
         setLatest(listRes.data.items || []);
+
+        const defaultCity =
+          loadedCities.find((c) => c.slug === 'indore') || loadedCities[0] || null;
+        if (defaultCity) {
+          setTrendingCity(defaultCity);
+          return api
+            .get('/api/recommendations/trending', {
+              params: { city: defaultCity.slug, limit: 4 },
+            })
+            .then((trendRes) => {
+              if (active) setTrending(trendRes.data.items || []);
+            })
+            .catch(() => {});
+        }
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+          setTrendingLoading(false);
+        }
       });
 
     return () => {
@@ -133,6 +155,16 @@ export default function HomePage() {
         </div>
         <ListingGrid listings={latest} loading={loading} skeletonCount={8} />
       </section>
+
+      {trendingCity && (
+        <RecommendationRow
+          title={`Trending in ${trendingCity.name}`}
+          listings={trending}
+          loading={trendingLoading}
+          viewAllTo={`/city/${trendingCity.slug}`}
+          skeletonCount={4}
+        />
+      )}
     </>
   );
 }

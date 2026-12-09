@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
@@ -6,6 +6,7 @@ import { formatINR, timeAgo } from '../lib/format.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import FavoriteButton from '../components/FavoriteButton.jsx';
+import RecommendationRow from '../components/RecommendationRow.jsx';
 import ReportDialog from '../components/ReportDialog.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 
@@ -15,17 +16,21 @@ export default function ListingDetailPage() {
   const location = useLocation();
 
   const [listing, setListing] = useState(null);
+  const [similar, setSimilar] = useState([]);
+  const [similarLoading, setSimilarLoading] = useState(false);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [showPhone, setShowPhone] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState('');
+  const loggedViewIdRef = useRef(null);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError('');
     setNotFound(false);
+    setSimilar([]);
     setActiveImageIdx(0);
     setShowPhone(false);
 
@@ -33,7 +38,24 @@ export default function ListingDetailPage() {
       .get(`/api/listings/${slug}`)
       .then((res) => {
         if (!active) return;
-        setListing(res.data);
+        const item = res.data;
+        setListing(item);
+
+        if (loggedViewIdRef.current !== item.id) {
+          loggedViewIdRef.current = item.id;
+          api.post('/api/events', { listingId: item.id, type: 'view' }).catch(() => {});
+        }
+
+        setSimilarLoading(true);
+        api
+          .get(`/api/recommendations/similar/${item.id}`, { params: { limit: 6 } })
+          .then((simRes) => {
+            if (active) setSimilar(simRes.data.items || []);
+          })
+          .catch(() => {})
+          .finally(() => {
+            if (active) setSimilarLoading(false);
+          });
       })
       .catch((err) => {
         if (!active) return;
@@ -51,6 +73,13 @@ export default function ListingDetailPage() {
       active = false;
     };
   }, [slug, user?.id]);
+
+  function handleContactClick() {
+    setShowPhone(true);
+    if (listing?.id) {
+      api.post('/api/events', { listingId: listing.id, type: 'contact' }).catch(() => {});
+    }
+  }
 
   if (loading) {
     return (
@@ -226,7 +255,7 @@ export default function ListingDetailPage() {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setShowPhone(true)}
+                    onClick={handleContactClick}
                     className="w-full py-2.5 rounded-lg bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition-colors cursor-pointer"
                   >
                     Contact Seller
@@ -247,6 +276,13 @@ export default function ListingDetailPage() {
           <ReportDialog listingId={listing.id} />
         </aside>
       </div>
+
+      <RecommendationRow
+        title="Similar listings"
+        listings={similar}
+        loading={similarLoading}
+        skeletonCount={4}
+      />
     </>
   );
 }

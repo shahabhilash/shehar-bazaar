@@ -4,6 +4,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import ListingGrid from '../components/ListingGrid.jsx';
+import RecommendationRow from '../components/RecommendationRow.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 
 export default function ListingsPage() {
@@ -25,6 +26,8 @@ export default function ListingsPage() {
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [trending, setTrending] = useState([]);
+  const [trendingLoading, setTrendingLoading] = useState(false);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState('');
 
@@ -82,6 +85,31 @@ export default function ListingsPage() {
       active = false;
     };
   }, [category, city, subcategory, minPriceParam, maxPriceParam, sort, page]);
+
+  useEffect(() => {
+    if (!city) {
+      setTrending([]);
+      return;
+    }
+
+    let active = true;
+    setTrendingLoading(true);
+    api
+      .get('/api/recommendations/trending', { params: { city, limit: 4 } })
+      .then((res) => {
+        if (active) setTrending(res.data.items || []);
+      })
+      .catch(() => {
+        if (active) setTrending([]);
+      })
+      .finally(() => {
+        if (active) setTrendingLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [city]);
 
   const subcategoryOptions = useMemo(() => {
     if (category) {
@@ -302,6 +330,15 @@ export default function ListingsPage() {
             Next
           </button>
         </div>
+      )}
+
+      {city && (
+        <RecommendationRow
+          title={`Trending in ${cityName}`}
+          listings={trending}
+          loading={trendingLoading}
+          skeletonCount={4}
+        />
       )}
     </>
   );
