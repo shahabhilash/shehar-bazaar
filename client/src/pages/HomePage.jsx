@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import ListingGrid from '../components/ListingGrid.jsx';
 import RecommendationRow from '../components/RecommendationRow.jsx';
 
@@ -25,14 +26,18 @@ const CATEGORY_ICONS = {
 
 export default function HomePage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [categories, setCategories] = useState([]);
   const [cities, setCities] = useState([]);
   const [latest, setLatest] = useState([]);
+  const [forYou, setForYou] = useState([]);
+  const [forYouLoading, setForYouLoading] = useState(false);
   const [trendingCity, setTrendingCity] = useState(null);
   const [trending, setTrending] = useState([]);
   const [trendingLoading, setTrendingLoading] = useState(true);
   const [selectedCity, setSelectedCity] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -90,6 +95,38 @@ export default function HomePage() {
     }
   }
 
+  function handleSearchSubmit(e) {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    if (!q) return;
+    navigate(`/search?q=${encodeURIComponent(q)}`);
+  }
+
+  useEffect(() => {
+    if (!user) {
+      setForYou([]);
+      return;
+    }
+
+    let active = true;
+    setForYouLoading(true);
+    api
+      .get('/api/recommendations/for-you', { params: { limit: 4 } })
+      .then((res) => {
+        if (active) setForYou(res.data.items || []);
+      })
+      .catch(() => {
+        if (active) setForYou([]);
+      })
+      .finally(() => {
+        if (active) setForYouLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
+
   return (
     <>
       <Helmet>
@@ -111,7 +148,24 @@ export default function HomePage() {
             Discover verified local deals on bikes, cars, electronics, tutoring, rentals, and furniture right in your neighbourhood.
           </p>
 
-          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+          <form onSubmit={handleSearchSubmit} className="mt-6 flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder='Search "bullet", "scooty", "ac repair", "iphone"...'
+              aria-label="Search listings"
+              className="flex-1 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 px-4 py-3 text-sm font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-300"
+            />
+            <button
+              type="submit"
+              className="px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 active:scale-95 transition-all shadow-sm cursor-pointer"
+            >
+              Search
+            </button>
+          </form>
+
+          <div className="mt-3 flex flex-col sm:flex-row gap-3">
             <select
               aria-label="Pick a city"
               value={selectedCity}
@@ -205,6 +259,15 @@ export default function HomePage() {
           <ListingGrid listings={latest} loading={loading} skeletonCount={8} />
         )}
       </section>
+
+      {user && (
+        <RecommendationRow
+          title="Recommended for you"
+          listings={forYou}
+          loading={forYouLoading}
+          skeletonCount={4}
+        />
+      )}
 
       {trendingCity && (
         <RecommendationRow

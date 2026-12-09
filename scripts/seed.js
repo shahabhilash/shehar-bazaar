@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import { createClient } from '@supabase/supabase-js';
+import { embedText, toPgVector } from '../server/src/lib/embeddings.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -336,6 +337,7 @@ function assignDemoQuotasAndBuildRows(readyItems, citiesList, subcategoryBySlug,
       area_id: area.id,
       price: item.price,
       images: Array.isArray(item.images) ? item.images : [],
+      embedding: toPgVector(embedText(`${item.title} ${item.description}`)),
       status: 'active',
       created_at: item.created_at || new Date().toISOString(),
     });
@@ -377,12 +379,39 @@ async function main() {
   );
 
   let inserted = 0;
+  const insertedListings = [];
   for (let i = 0; i < rows.length; i += BATCH_SIZE) {
     const batch = rows.slice(i, i + BATCH_SIZE);
-    const { error } = await supabase.from('listings').insert(batch);
+    const { data: batchOut, error } = await supabase
+      .from('listings')
+      .insert(batch)
+      .select('id, user_id, subcategory_id');
     if (error) throw error;
+    insertedListings.push(...(batchOut || []));
     inserted += batch.length;
     console.log(`Inserted batch ${Math.floor(i / BATCH_SIZE) + 1}: ${inserted}/${rows.length}`);
+  }
+
+  // Seed realistic user behavior events so Trending & Collaborative Filtering work immediately
+  const eventTypes = ['view', 'view', 'view', 'favorite', 'contact', 'share'];
+  const eventRows = [];
+  for (const uid of userIds) {
+    const candidates = insertedListings.filter((l) => l.user_id !== uid);
+    for (let k = 0; k < 18 && candidates.length > 0; k += 1) {
+      const target = candidates[(k * 7 + userIds.indexOf(uid) * 3) % candidates.length];
+      const daysAgo = Math.random() * 14;
+      eventRows.push({
+        user_id: uid,
+        listing_id: target.id,
+        type: pickRandom(eventTypes),
+        created_at: new Date(Date.now() - daysAgo * 86400 * 1000).toISOString(),
+      });
+    }
+  }
+  if (eventRows.length > 0) {
+    const { error: evErr } = await supabase.from('events').insert(eventRows);
+    if (evErr) throw evErr;
+    console.log(`Seeded ${eventRows.length} synthetic user behavior events.`);
   }
 
   const subTotals = new Map();

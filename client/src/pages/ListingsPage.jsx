@@ -12,10 +12,11 @@ export default function ListingsPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const qParam = searchParams.get('q') || '';
   const subcategory = searchParams.get('subcategory') || '';
   const minPriceParam = searchParams.get('minPrice') || '';
   const maxPriceParam = searchParams.get('maxPrice') || '';
-  const sort = searchParams.get('sort') || 'newest';
+  const sort = searchParams.get('sort') || (qParam ? 'relevance' : 'newest');
   const page = Math.max(1, Number(searchParams.get('page') || 1));
 
   const [minInput, setMinInput] = useState(minPriceParam);
@@ -57,6 +58,7 @@ export default function ListingsPage() {
     api
       .get('/api/listings', {
         params: {
+          q: qParam || undefined,
           category: category || undefined,
           city: city || undefined,
           subcategory: subcategory || undefined,
@@ -89,7 +91,7 @@ export default function ListingsPage() {
     return () => {
       active = false;
     };
-  }, [category, city, subcategory, minPriceParam, maxPriceParam, sort, page]);
+  }, [qParam, category, city, subcategory, minPriceParam, maxPriceParam, sort, page]);
 
   useEffect(() => {
     if (!city) {
@@ -176,12 +178,18 @@ export default function ListingsPage() {
   const categoryName = meta.category?.name || (category ? category.replace(/-/g, ' ') : '');
   const subName = meta.subcategory?.name || '';
 
-  const subjectLabel = subName ? `Used ${subName}` : categoryName || 'Classifieds';
+  const subjectLabel = qParam
+    ? `Search "${qParam}"`
+    : subName
+      ? `Used ${subName}`
+      : categoryName || 'Classifieds';
   const pageHeading = cityName ? `${subjectLabel} in ${cityName}` : subjectLabel;
   const pageTitle = `${pageHeading} | Shehar Bazaar`;
 
   const breadcrumbs = [{ label: 'Home', to: '/' }];
-  if (cityName && categoryName) {
+  if (qParam) {
+    breadcrumbs.push({ label: `Search: ${qParam}` });
+  } else if (cityName && categoryName) {
     breadcrumbs.push({ label: cityName, to: `/city/${city}` });
     breadcrumbs.push({ label: categoryName, to: `/city/${city}/${category}` });
   } else if (cityName) {
@@ -389,6 +397,7 @@ export default function ListingsPage() {
                 onChange={(e) => updateParams({ sort: e.target.value })}
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
               >
+                {qParam && <option value="relevance">Best match (AI)</option>}
                 <option value="newest">Newest first</option>
                 <option value="price_asc">Price: Low to High</option>
                 <option value="price_desc">Price: High to Low</option>

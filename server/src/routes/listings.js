@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import { supabaseAnon } from '../lib/supabase.js';
+import { embedText, toPgVector } from '../lib/embeddings.js';
 import { optionalAuth, requireAuth } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 
@@ -24,12 +25,13 @@ const optionalPrice = z.preprocess(
 
 const listQuerySchema = z
   .object({
+    q: z.string().trim().max(120).optional(),
     category: z.string().trim().min(1).optional(),
     subcategory: z.string().trim().min(1).optional(),
     city: z.string().trim().min(1).optional(),
     minPrice: optionalPrice,
     maxPrice: optionalPrice,
-    sort: z.enum(['newest', 'price_asc', 'price_desc']).default('newest'),
+    sort: z.enum(['newest', 'price_asc', 'price_desc', 'relevance']).default('newest'),
     page: z.coerce.number().int().min(1).default(1),
     limit: z.coerce.number().int().min(1).max(50).default(12),
   })
@@ -80,7 +82,7 @@ function slugify(text) {
 
 router.get('/', optionalAuth, validate(listQuerySchema, 'query'), async (req, res, next) => {
   try {
-    const { category, subcategory, city, minPrice, maxPrice, sort, page, limit } =
+    const { q, category, subcategory, city, minPrice, maxPrice, sort, page, limit } =
       req.validated.query;
 
     let cityRow = null;
@@ -119,6 +121,49 @@ router.get('/', optionalAuth, validate(listQuerySchema, 'query'), async (req, re
       if (error) throw error;
       if (!data) return res.status(404).json({ error: 'Subcategory not found' });
       subcategoryRow = data;
+    }
+
+    if (q) {
+      const queryVec = toPgVector(embedText(q));
+      const { data: semRows, error: semErr } = await req.db
+        .rpc('semantic_search_listings', {
+          p_query_embedding: queryVec,
+          p_city_id: cityRow?.id || null,
+          p_category_id: categoryRow?.id || null,
+          p_limit: 50,
+        })
+        .select(PUBLIC_LISTING_SELECT);
+
+      if (semErr) throw semErr;
+
+      let filtered = (semRows || []).filter((item) => {
+        if (subcategoryRow && item.subcategory?.id !== subcategoryRow.id) return false;
+        if (minPrice !== undefined && Number(item.price) < minPrice) return false;
+        if (maxPrice !== undefined && Number(item.price) > maxPrice) return false;
+        return true;
+      });
+
+      if (sort === 'price_asc') {
+        filtered = [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (sort === 'price_desc') {
+        filtered = [...filtered].sort((a, b) => Number(b.price) - Number(a.price));
+      }
+
+      const total = filtered.length;
+      const from = (page - 1) * limit;
+      return res.json({
+        items: filtered.slice(from, from + limit),
+        total,
+        page,
+        limit,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+        meta: {
+          q,
+          city: cityRow,
+          category: categoryRow,
+          subcategory: subcategoryRow,
+        },
+      });
     }
 
     let query = req.db
@@ -264,6 +309,7 @@ router.post('/', requireAuth, validate(createListingSchema), async (req, res, ne
 
     const suffix = crypto.randomBytes(2).toString('hex');
     const slug = `${slugify(title) || 'listing'}-${suffix}`;
+    const embedding = toPgVector(embedText(`${title} ${description}`));
 
     const { data, error } = await req.db
       .from('listings')
@@ -281,6 +327,7 @@ router.post('/', requireAuth, validate(createListingSchema), async (req, res, ne
         area_id,
         price,
         images,
+        embedding,
       })
       .select('id, slug, title, type, price, status, created_at')
       .single();

@@ -15,11 +15,12 @@ router.post('/', optionalAuth, validate(eventSchema), async (req, res, next) => 
   try {
     const { listingId, type } = req.body;
 
-    // Insert with anon client and user_id=null so RLS insert succeeds without exposing events SELECT.
-    const { error } = await supabaseAnon.from('events').insert({
+    // Attach user_id via req.db when signed in (for collaborative filtering); anon uses user_id=null.
+    const db = req.user ? req.db : supabaseAnon;
+    const { error } = await db.from('events').insert({
       listing_id: listingId,
       type,
-      user_id: null,
+      user_id: req.user ? req.user.id : null,
     });
 
     if (error) throw error;

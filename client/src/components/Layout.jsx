@@ -25,7 +25,16 @@ export default function Layout() {
   const { favoriteIds } = useFavorites();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navQuery, setNavQuery] = useState('');
   const favCount = favoriteIds?.size || 0;
+
+  function handleNavSearch(e) {
+    e.preventDefault();
+    const q = navQuery.trim();
+    if (!q) return;
+    setMenuOpen(false);
+    navigate(`/search?q=${encodeURIComponent(q)}`);
+  }
 
   async function handleLogout() {
     await signOut();
@@ -48,6 +57,17 @@ export default function Layout() {
               Shehar <span className="text-teal-700">Bazaar</span>
             </span>
           </Link>
+
+          <form onSubmit={handleNavSearch} className="hidden lg:flex items-center flex-1 max-w-xs mx-2">
+            <input
+              type="search"
+              value={navQuery}
+              onChange={(e) => setNavQuery(e.target.value)}
+              placeholder="Search bikes, phones, repairs..."
+              aria-label="Quick search"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </form>
 
           <button
             type="button"

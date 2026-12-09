@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { supabaseAnon } from '../lib/supabase.js';
+import { requireAuth } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 
 const router = Router();
@@ -25,6 +26,29 @@ const similarQuerySchema = z.object({
 const similarParamSchema = z.object({
   listingId: z.string().uuid('Invalid listing ID'),
 });
+
+const forYouQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(20).default(8),
+});
+
+router.get(
+  '/for-you',
+  requireAuth,
+  validate(forYouQuerySchema, 'query'),
+  async (req, res, next) => {
+    try {
+      const { limit } = req.validated.query;
+      const { data, error } = await req.db
+        .rpc('recommended_for_user', { p_user_id: req.user.id, p_limit: limit })
+        .select(PUBLIC_LISTING_SELECT);
+
+      if (error) throw error;
+      res.json({ items: data || [] });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
 
 router.get('/trending', validate(trendingQuerySchema, 'query'), async (req, res, next) => {
   try {
