@@ -21,9 +21,6 @@ const CATEGORY_ICONS = {
   furniture: (
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 12V7a2 2 0 012-2h12a2 2 0 012 2v5m-16 0h16v5H4v-5zm2 5v2m12-2v2" />
   ),
-  jobs: (
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2m-9 0h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2z" />
-  ),
 };
 
 export default function HomePage() {
@@ -160,7 +157,7 @@ export default function HomePage() {
           <h2 className="text-lg sm:text-xl font-bold text-slate-900">Browse by Category</h2>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           {categories.map((cat, idx) => (
             <div
               key={cat.id}
@@ -170,7 +167,7 @@ export default function HomePage() {
               <Link to={`/category/${cat.slug}`} className="group block">
                 <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-2.5 group-hover:bg-teal-600 group-hover:text-white transition-colors">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    {CATEGORY_ICONS[cat.slug] || CATEGORY_ICONS.jobs}
+                    {CATEGORY_ICONS[cat.slug] || CATEGORY_ICONS.services}
                   </svg>
                 </div>
                 <span className="font-bold text-sm text-slate-900 group-hover:text-teal-700 transition-colors block">
