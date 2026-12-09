@@ -52,7 +52,7 @@ export default function Layout() {
               My Listings
             </NavLink>
             <Link
-              to="/post-ad"
+              to="/post"
               className="px-3.5 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 transition-colors"
             >
               Post an Ad
@@ -97,7 +97,7 @@ export default function Layout() {
               My Listings
             </NavLink>
             <Link
-              to="/post-ad"
+              to="/post"
               onClick={() => setMenuOpen(false)}
               className="inline-block text-center px-3.5 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium"
             >

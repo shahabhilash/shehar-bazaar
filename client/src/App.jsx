@@ -3,6 +3,7 @@ import Layout from './components/Layout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
+import PostPage from './pages/PostPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 
 export default function App() {
@@ -59,15 +60,7 @@ export default function App() {
         />
 
         <Route element={<ProtectedRoute />}>
-          <Route
-            path="/post-ad"
-            element={
-              <PlaceholderPage
-                title="Post an Ad"
-                description="Create a new product or service listing."
-              />
-            }
-          />
+          <Route path="/post" element={<PostPage />} />
           <Route
             path="/favorites"
             element={
