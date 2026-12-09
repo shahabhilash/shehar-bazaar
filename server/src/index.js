@@ -8,6 +8,7 @@ import favoritesRouter from './routes/favorites.js';
 import reportsRouter from './routes/reports.js';
 import eventsRouter from './routes/events.js';
 import recommendationsRouter from './routes/recommendations.js';
+import aiRouter from './routes/ai.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -41,6 +42,7 @@ app.use('/api/favorites', favoritesRouter);
 app.use('/api/reports', reportsRouter);
 app.use('/api/events', eventsRouter);
 app.use('/api/recommendations', recommendationsRouter);
+app.use('/api/ai', aiRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

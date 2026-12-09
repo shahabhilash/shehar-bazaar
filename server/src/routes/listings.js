@@ -3,6 +3,8 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { supabaseAnon } from '../lib/supabase.js';
 import { embedText, toPgVector } from '../lib/embeddings.js';
+import { scoreRiskMl, searchScoresMl } from '../lib/mlClient.js';
+import { assessListingRisk, evaluateDealBadge } from '../lib/riskScorer.js';
 import { optionalAuth, requireAuth } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 
@@ -80,6 +82,28 @@ function slugify(text) {
     .slice(0, 60);
 }
 
+function attachDealBadges(items, benchmarkMap) {
+  return items.map((item) => {
+    const subId = item.subcategory?.id;
+    const stats = subId ? benchmarkMap.get(subId) : null;
+    const deal = evaluateDealBadge(item.price, stats);
+    return { ...item, deal };
+  });
+}
+
+async function fetchBenchmarkMap() {
+  const map = new Map();
+  const { data, error } = await supabaseAnon.rpc('all_subcategory_price_benchmarks');
+  if (error) {
+    if (error.code === '42883' || error.code === 'PGRST202') return map;
+    throw error;
+  }
+  for (const row of data || []) {
+    map.set(row.subcategory_id, row);
+  }
+  return map;
+}
+
 router.get('/', optionalAuth, validate(listQuerySchema, 'query'), async (req, res, next) => {
   try {
     const { q, category, subcategory, city, minPrice, maxPrice, sort, page, limit } =
@@ -147,12 +171,24 @@ router.get('/', optionalAuth, validate(listQuerySchema, 'query'), async (req, re
         filtered = [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
       } else if (sort === 'price_desc') {
         filtered = [...filtered].sort((a, b) => Number(b.price) - Number(a.price));
+      } else if (filtered.length > 1) {
+        const mlRes = await searchScoresMl(
+          q,
+          filtered.map((item) => `${item.title} ${item.description}`)
+        );
+        if (mlRes?.scores?.length === filtered.length) {
+          filtered = filtered
+            .map((item, idx) => ({ item, score: mlRes.scores[idx] }))
+            .sort((a, b) => b.score - a.score)
+            .map((x) => x.item);
+        }
       }
 
+      const benchmarkMap = await fetchBenchmarkMap();
       const total = filtered.length;
       const from = (page - 1) * limit;
       return res.json({
-        items: filtered.slice(from, from + limit),
+        items: attachDealBadges(filtered.slice(from, from + limit), benchmarkMap),
         total,
         page,
         limit,
@@ -187,12 +223,15 @@ router.get('/', optionalAuth, validate(listQuerySchema, 'query'), async (req, re
 
     const from = (page - 1) * limit;
     const to = from + limit - 1;
-    const { data, count, error } = await query.range(from, to);
+    const [{ data, count, error }, benchmarkMap] = await Promise.all([
+      query.range(from, to),
+      fetchBenchmarkMap(),
+    ]);
     if (error) throw error;
 
     const total = count || 0;
     res.json({
-      items: data || [],
+      items: attachDealBadges(data || [], benchmarkMap),
       total,
       page,
       limit,
@@ -238,8 +277,31 @@ router.get('/:slug', optionalAuth, validate(slugParamSchema, 'params'), async (r
     }
 
     const { user_id: ownerId, ...publicListing } = data;
+
+    let risk = { level: 'low', warning: null, deal: null };
+    if (publicListing.subcategory?.id) {
+      const { data: statsData, error: statsErr } = await supabaseAnon.rpc(
+        'subcategory_price_stats',
+        {
+          p_subcategory_id: publicListing.subcategory.id,
+          p_city_id: publicListing.city?.id || null,
+        }
+      );
+      if (!statsErr) {
+        const statsRow = Array.isArray(statsData) ? statsData[0] : statsData;
+        risk = assessListingRisk({
+          title: publicListing.title,
+          description: publicListing.description,
+          price: publicListing.price,
+          stats: statsRow,
+        });
+      }
+    }
+
     res.json({
       ...publicListing,
+      deal: risk.deal,
+      riskWarning: risk.warning,
       isOwner: Boolean(req.user && req.user.id === ownerId),
       seller: {
         label: 'Verified Seller',
@@ -275,12 +337,12 @@ router.post('/', requireAuth, validate(createListingSchema), async (req, res, ne
         .maybeSingle(),
       supabaseAnon
         .from('areas')
-        .select('id, city:cities!inner(id, state:states!inner(id, country_id))')
+        .select('id, city:cities!inner(id, slug, state:states!inner(id, country_id))')
         .eq('id', area_id)
         .maybeSingle(),
       supabaseAnon
         .from('categories')
-        .select('id, parent_id')
+        .select('id, parent_id, slug')
         .eq('id', subcategory_id)
         .maybeSingle(),
     ]);
@@ -310,6 +372,52 @@ router.post('/', requireAuth, validate(createListingSchema), async (req, res, ne
     const suffix = crypto.randomBytes(2).toString('hex');
     const slug = `${slugify(title) || 'listing'}-${suffix}`;
     const embedding = toPgVector(embedText(`${title} ${description}`));
+
+    // 1. Check near-duplicate active listing from same user via pgvector
+    const { data: dupData, error: dupErr } = await req.db.rpc('find_duplicate_listing', {
+      p_user_id: req.user.id,
+      p_embedding: embedding,
+      p_threshold: 0.92,
+    });
+    if (dupErr && dupErr.code !== '42883' && dupErr.code !== 'PGRST202') {
+      throw dupErr;
+    }
+    const duplicate = Array.isArray(dupData) ? dupData[0] : dupData;
+    if (duplicate) {
+      return res.status(409).json({
+        error: `Duplicate listing detected: you already have a very similar active ad ("${duplicate.title}").`,
+      });
+    }
+
+    // 2. Scam & price-anomaly check (consult Python LogisticRegression+Ridge if configured, plus rule scorer)
+    const [statsResult, mlRisk] = await Promise.all([
+      supabaseAnon.rpc('subcategory_price_stats', {
+        p_subcategory_id: subcategory_id,
+        p_city_id: city_id,
+      }),
+      scoreRiskMl({
+        title,
+        description,
+        price,
+        subcategory_slug: subRes.data.slug || 'unknown',
+        city_slug: areaNode.city?.slug || 'indore',
+      }),
+    ]);
+
+    const statsRow = !statsResult.error
+      ? Array.isArray(statsResult.data)
+        ? statsResult.data[0]
+        : statsResult.data
+      : null;
+    const risk = assessListingRisk({ title, description, price, stats: statsRow });
+    if (risk.level === 'high' || mlRisk?.risk_level === 'high') {
+      const reasonsText = risk.reasons.length
+        ? risk.reasons.join(', ')
+        : `ML scam risk ${(mlRisk.scam_probability * 100).toFixed(0)}%`;
+      return res.status(400).json({
+        error: `Listing blocked by safety check (${reasonsText}). Remove advance-payment requests and enter a realistic price.`,
+      });
+    }
 
     const { data, error } = await req.db
       .from('listings')
