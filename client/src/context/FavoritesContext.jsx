@@ -9,22 +9,25 @@ export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState([]);
   const [favoriteIds, setFavoriteIds] = useState(new Set());
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const refreshFavorites = useCallback(async () => {
     if (!user) {
       setFavorites([]);
       setFavoriteIds(new Set());
+      setError('');
       return;
     }
 
     setLoading(true);
+    setError('');
     try {
       const { data } = await api.get('/api/favorites');
       const items = data || [];
       setFavorites(items);
       setFavoriteIds(new Set(items.map((item) => item.id)));
-    } catch {
-      // Keep existing state if background refresh fails
+    } catch (err) {
+      setError(err.response?.data?.error || 'Could not load favorites.');
     } finally {
       setLoading(false);
     }
@@ -72,7 +75,15 @@ export function FavoritesProvider({ children }) {
 
   return (
     <FavoritesContext.Provider
-      value={{ favorites, favoriteIds, loading, isFavorited, toggleFavorite, refreshFavorites }}
+      value={{
+        favorites,
+        favoriteIds,
+        loading,
+        error,
+        isFavorited,
+        toggleFavorite,
+        refreshFavorites,
+      }}
     >
       {children}
     </FavoritesContext.Provider>

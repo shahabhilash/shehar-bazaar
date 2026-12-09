@@ -16,9 +16,11 @@ export default function HomePage() {
   const [trendingLoading, setTrendingLoading] = useState(true);
   const [selectedCity, setSelectedCity] = useState('');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     let active = true;
+    setError('');
 
     Promise.all([
       api.get('/api/categories'),
@@ -44,6 +46,11 @@ export default function HomePage() {
               if (active) setTrending(trendRes.data.items || []);
             })
             .catch(() => {});
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.response?.data?.error || 'Unable to load marketplace data.');
         }
       })
       .finally(() => {
@@ -153,7 +160,13 @@ export default function HomePage() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-slate-900">Latest Listings</h2>
         </div>
-        <ListingGrid listings={latest} loading={loading} skeletonCount={8} />
+        {error ? (
+          <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+            {error}
+          </div>
+        ) : (
+          <ListingGrid listings={latest} loading={loading} skeletonCount={8} />
+        )}
       </section>
 
       {trendingCity && (

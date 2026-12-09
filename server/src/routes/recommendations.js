@@ -5,8 +5,8 @@ import { validate } from '../middleware/validate.js';
 
 const router = Router();
 
-const LISTING_SELECT = `
-  id, user_id, type, title, slug, description, price, images, status, created_at,
+const PUBLIC_LISTING_SELECT = `
+  id, type, title, slug, description, price, images, status, created_at,
   city:cities(id, name, slug),
   area:areas(id, name, slug),
   category:categories!listings_category_id_fkey(id, name, slug),
@@ -22,7 +22,9 @@ const similarQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(20).default(6),
 });
 
-const uuidSchema = z.string().uuid('Invalid listing ID');
+const similarParamSchema = z.object({
+  listingId: z.string().uuid('Invalid listing ID'),
+});
 
 router.get('/trending', validate(trendingQuerySchema, 'query'), async (req, res, next) => {
   try {
@@ -41,7 +43,7 @@ router.get('/trending', validate(trendingQuerySchema, 'query'), async (req, res,
 
     const { data, error } = await supabaseAnon
       .rpc('trending_in_city', { p_city_id: cityRow.id, p_limit: limit })
-      .select(LISTING_SELECT);
+      .select(PUBLIC_LISTING_SELECT);
 
     if (error) throw error;
     res.json({ city: cityRow, items: data || [] });
@@ -52,18 +54,16 @@ router.get('/trending', validate(trendingQuerySchema, 'query'), async (req, res,
 
 router.get(
   '/similar/:listingId',
+  validate(similarParamSchema, 'params'),
   validate(similarQuerySchema, 'query'),
   async (req, res, next) => {
     try {
-      const parsedId = uuidSchema.safeParse(req.params.listingId);
-      if (!parsedId.success) {
-        return res.status(400).json({ error: parsedId.error.issues[0].message });
-      }
-
+      const { listingId } = req.validated.params;
       const { limit } = req.validated.query;
+
       const { data, error } = await supabaseAnon
-        .rpc('similar_listings', { p_listing_id: parsedId.data, p_limit: limit })
-        .select(LISTING_SELECT);
+        .rpc('similar_listings', { p_listing_id: listingId, p_limit: limit })
+        .select(PUBLIC_LISTING_SELECT);
 
       if (error) throw error;
       res.json({ items: data || [] });

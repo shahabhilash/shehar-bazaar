@@ -138,9 +138,16 @@ export default function ListingsPage() {
 
   function handlePriceSubmit(e) {
     e.preventDefault();
+    const min = minInput.trim();
+    const max = maxInput.trim();
+    if (min !== '' && max !== '' && Number(min) > Number(max)) {
+      setError('Min price cannot be greater than max price.');
+      return;
+    }
+    setError('');
     updateParams({
-      minPrice: minInput.trim(),
-      maxPrice: maxInput.trim(),
+      minPrice: min,
+      maxPrice: max,
     });
   }
 

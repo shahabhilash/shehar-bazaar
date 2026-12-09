@@ -12,6 +12,7 @@ export default function CascadingSelect({
   );
   const [loadingByLevel, setLoadingByLevel] = useState(() => levels.map(() => false));
   const [selectedByLevel, setSelectedByLevel] = useState(() => levels.map(() => null));
+  const [loadError, setLoadError] = useState('');
   const requestTokens = useRef(levels.map(() => 0));
 
   useEffect(() => {
@@ -19,6 +20,7 @@ export default function CascadingSelect({
     if (!first?.loadOptions) return;
 
     let active = true;
+    setLoadError('');
     setLoadingByLevel((prev) => prev.map((v, idx) => (idx === 0 ? true : v)));
 
     first
@@ -26,6 +28,9 @@ export default function CascadingSelect({
       .then((opts) => {
         if (!active) return;
         setOptionsByLevel((prev) => prev.map((v, idx) => (idx === 0 ? opts || [] : v)));
+      })
+      .catch(() => {
+        if (active) setLoadError(`Failed to load ${first.label.toLowerCase()} options.`);
       })
       .finally(() => {
         if (!active) return;
@@ -80,6 +85,7 @@ export default function CascadingSelect({
 
     if (nextLevel.loadOptions) {
       const token = (requestTokens.current[nextLevelIndex] += 1);
+      setLoadError('');
       setLoadingByLevel((prev) =>
         prev.map((v, idx) => (idx === nextLevelIndex ? true : v))
       );
@@ -90,6 +96,10 @@ export default function CascadingSelect({
         setOptionsByLevel((prev) =>
           prev.map((opts, idx) => (idx === nextLevelIndex ? fetched || [] : opts))
         );
+      } catch {
+        if (requestTokens.current[nextLevelIndex] === token) {
+          setLoadError(`Failed to load ${nextLevel.label.toLowerCase()} options.`);
+        }
       } finally {
         if (requestTokens.current[nextLevelIndex] === token) {
           setLoadingByLevel((prev) =>
@@ -101,7 +111,9 @@ export default function CascadingSelect({
   }
 
   return (
-    <div className={gridClassName}>
+    <div>
+      {loadError && <p className="mb-2 text-xs text-red-600">{loadError}</p>}
+      <div className={gridClassName}>
       {levels.map((level, idx) => {
         const valueKey = level.valueKey || 'id';
         const labelKey = level.labelKey || 'name';
@@ -141,6 +153,7 @@ export default function CascadingSelect({
           </div>
         );
       })}
+      </div>
     </div>
   );
 }

@@ -7,8 +7,8 @@ import { validate } from '../middleware/validate.js';
 
 const router = Router();
 
-const LISTING_SELECT = `
-  id, user_id, type, title, slug, description, price, images, status, created_at,
+const PUBLIC_LISTING_SELECT = `
+  id, type, title, slug, description, price, images, status, created_at,
   country:countries(id, name, slug),
   state:states(id, name, slug),
   city:cities(id, name, slug),
@@ -22,16 +22,27 @@ const optionalPrice = z.preprocess(
   z.coerce.number().min(0, 'Price must be 0 or greater').optional()
 );
 
-const listQuerySchema = z.object({
-  category: z.string().trim().min(1).optional(),
-  subcategory: z.string().trim().min(1).optional(),
-  city: z.string().trim().min(1).optional(),
-  minPrice: optionalPrice,
-  maxPrice: optionalPrice,
-  sort: z.enum(['newest', 'price_asc', 'price_desc']).default('newest'),
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(50).default(12),
-});
+const listQuerySchema = z
+  .object({
+    category: z.string().trim().min(1).optional(),
+    subcategory: z.string().trim().min(1).optional(),
+    city: z.string().trim().min(1).optional(),
+    minPrice: optionalPrice,
+    maxPrice: optionalPrice,
+    sort: z.enum(['newest', 'price_asc', 'price_desc']).default('newest'),
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(50).default(12),
+  })
+  .refine(
+    (q) => q.minPrice === undefined || q.maxPrice === undefined || q.minPrice <= q.maxPrice,
+    { message: 'minPrice cannot exceed maxPrice', path: ['minPrice'] }
+  );
+
+const httpUrlSchema = z
+  .string()
+  .trim()
+  .url('Each image must be a valid URL')
+  .refine((u) => /^https?:\/\//i.test(u), 'Image URLs must use http or https');
 
 const createListingSchema = z.object({
   type: z.enum(['product', 'service']),
@@ -44,17 +55,20 @@ const createListingSchema = z.object({
   area_id: z.string().uuid('Area is required'),
   category_id: z.string().uuid('Category is required'),
   subcategory_id: z.string().uuid('Subcategory is required'),
-  images: z
-    .array(z.string().trim().url('Each image must be a valid URL'))
-    .max(5, 'Maximum 5 images allowed')
-    .default([]),
+  images: z.array(httpUrlSchema).max(5, 'Maximum 5 images allowed').default([]),
 });
 
 const statusUpdateSchema = z.object({
   status: z.enum(['active', 'sold', 'hidden']),
 });
 
-const uuidParamSchema = z.string().uuid('Invalid listing ID');
+const idParamSchema = z.object({
+  id: z.string().uuid('Invalid listing ID'),
+});
+
+const slugParamSchema = z.object({
+  slug: z.string().trim().min(1, 'Invalid listing slug').max(120),
+});
 
 function slugify(text) {
   return text
@@ -109,7 +123,7 @@ router.get('/', optionalAuth, validate(listQuerySchema, 'query'), async (req, re
 
     let query = req.db
       .from('listings')
-      .select(LISTING_SELECT, { count: 'exact' })
+      .select(PUBLIC_LISTING_SELECT, { count: 'exact' })
       .eq('status', 'active');
 
     if (cityRow) query = query.eq('city_id', cityRow.id);
@@ -153,7 +167,7 @@ router.get('/mine', requireAuth, async (req, res, next) => {
   try {
     const { data, error } = await req.db
       .from('listings')
-      .select(LISTING_SELECT)
+      .select(PUBLIC_LISTING_SELECT)
       .eq('user_id', req.user.id)
       .order('created_at', { ascending: false });
 
@@ -164,12 +178,12 @@ router.get('/mine', requireAuth, async (req, res, next) => {
   }
 });
 
-router.get('/:slug', optionalAuth, async (req, res, next) => {
+router.get('/:slug', optionalAuth, validate(slugParamSchema, 'params'), async (req, res, next) => {
   try {
-    const { slug } = req.params;
+    const { slug } = req.validated.params;
     const { data, error } = await req.db
       .from('listings')
-      .select(LISTING_SELECT)
+      .select(`${PUBLIC_LISTING_SELECT}, user_id`)
       .eq('slug', slug)
       .maybeSingle();
 
@@ -178,10 +192,11 @@ router.get('/:slug', optionalAuth, async (req, res, next) => {
       return res.status(404).json({ error: 'Listing not found' });
     }
 
+    const { user_id: ownerId, ...publicListing } = data;
     res.json({
-      ...data,
+      ...publicListing,
+      isOwner: Boolean(req.user && req.user.id === ownerId),
       seller: {
-        id: data.user_id,
         label: 'Verified Seller',
         phone: req.user ? '+91 98765 43210' : null,
       },
@@ -207,14 +222,44 @@ router.post('/', requireAuth, validate(createListingSchema), async (req, res, ne
       images,
     } = req.body;
 
-    const { data: countryRow, error: countryErr } = await supabaseAnon
-      .from('countries')
-      .select('id')
-      .eq('slug', country.toLowerCase())
-      .maybeSingle();
-    if (countryErr) throw countryErr;
-    if (!countryRow) {
+    const [countryRes, areaRes, subRes] = await Promise.all([
+      supabaseAnon
+        .from('countries')
+        .select('id')
+        .eq('slug', country.toLowerCase())
+        .maybeSingle(),
+      supabaseAnon
+        .from('areas')
+        .select('id, city:cities!inner(id, state:states!inner(id, country_id))')
+        .eq('id', area_id)
+        .maybeSingle(),
+      supabaseAnon
+        .from('categories')
+        .select('id, parent_id')
+        .eq('id', subcategory_id)
+        .maybeSingle(),
+    ]);
+
+    if (countryRes.error) throw countryRes.error;
+    if (areaRes.error) throw areaRes.error;
+    if (subRes.error) throw subRes.error;
+
+    if (!countryRes.data) {
       return res.status(400).json({ error: `Unknown country: ${country}` });
+    }
+
+    const areaNode = areaRes.data;
+    if (
+      !areaNode ||
+      areaNode.city?.id !== city_id ||
+      areaNode.city?.state?.id !== state_id ||
+      areaNode.city?.state?.country_id !== countryRes.data.id
+    ) {
+      return res.status(400).json({ error: 'Invalid state, city, and area combination' });
+    }
+
+    if (!subRes.data || subRes.data.parent_id !== category_id) {
+      return res.status(400).json({ error: 'Invalid category and subcategory combination' });
     }
 
     const suffix = crypto.randomBytes(2).toString('hex');
@@ -230,7 +275,7 @@ router.post('/', requireAuth, validate(createListingSchema), async (req, res, ne
         description,
         category_id,
         subcategory_id,
-        country_id: countryRow.id,
+        country_id: countryRes.data.id,
         state_id,
         city_id,
         area_id,
@@ -247,42 +292,42 @@ router.post('/', requireAuth, validate(createListingSchema), async (req, res, ne
   }
 });
 
-router.patch('/:id', requireAuth, validate(statusUpdateSchema), async (req, res, next) => {
-  try {
-    const parsedId = uuidParamSchema.safeParse(req.params.id);
-    if (!parsedId.success) {
-      return res.status(400).json({ error: parsedId.error.issues[0].message });
-    }
+router.patch(
+  '/:id',
+  requireAuth,
+  validate(idParamSchema, 'params'),
+  validate(statusUpdateSchema),
+  async (req, res, next) => {
+    try {
+      const { id } = req.validated.params;
 
-    const { data, error } = await req.db
-      .from('listings')
-      .update({ status: req.body.status })
-      .eq('id', parsedId.data)
-      .eq('user_id', req.user.id)
-      .select('id, slug, status')
-      .maybeSingle();
+      const { data, error } = await req.db
+        .from('listings')
+        .update({ status: req.body.status })
+        .eq('id', id)
+        .eq('user_id', req.user.id)
+        .select('id, slug, status')
+        .maybeSingle();
 
-    if (error) throw error;
-    if (!data) {
-      return res.status(404).json({ error: 'Listing not found' });
+      if (error) throw error;
+      if (!data) {
+        return res.status(404).json({ error: 'Listing not found' });
+      }
+      res.json(data);
+    } catch (err) {
+      next(err);
     }
-    res.json(data);
-  } catch (err) {
-    next(err);
   }
-});
+);
 
-router.delete('/:id', requireAuth, async (req, res, next) => {
+router.delete('/:id', requireAuth, validate(idParamSchema, 'params'), async (req, res, next) => {
   try {
-    const parsedId = uuidParamSchema.safeParse(req.params.id);
-    if (!parsedId.success) {
-      return res.status(400).json({ error: parsedId.error.issues[0].message });
-    }
+    const { id } = req.validated.params;
 
     const { data, error } = await req.db
       .from('listings')
       .delete()
-      .eq('id', parsedId.data)
+      .eq('id', id)
       .eq('user_id', req.user.id)
       .select('id')
       .maybeSingle();

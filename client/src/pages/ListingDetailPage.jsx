@@ -273,7 +273,7 @@ export default function ListingDetailPage() {
             </div>
           </div>
 
-          <ReportDialog listingId={listing.id} />
+          {!listing.isOwner && <ReportDialog listingId={listing.id} />}
         </aside>
       </div>
 

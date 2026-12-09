@@ -3,7 +3,7 @@ import { useFavorites } from '../context/FavoritesContext.jsx';
 import ListingGrid from '../components/ListingGrid.jsx';
 
 export default function FavoritesPage() {
-  const { favorites, loading } = useFavorites();
+  const { favorites, loading, error } = useFavorites();
 
   return (
     <>
@@ -17,6 +17,12 @@ export default function FavoritesPage() {
           Ads you have saved for later.
         </p>
       </div>
+
+      {error && (
+        <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+          {error}
+        </div>
+      )}
 
       <ListingGrid
         listings={favorites}
