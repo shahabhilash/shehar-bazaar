@@ -2,13 +2,6 @@
 
 **Shehar Bazaar** is a full-stack, OLX-style hyperlocal classifieds marketplace for Indian cities where users can register, post products or services, browse by city and category, search semantically, save favorites, report suspicious ads, and manage their listings. Built with **React (Vite, Tailwind CSS, React Router)**, **Express/Node**, and **Supabase (Auth, Postgres, Row Level Security, `pgvector`)**, React uses `supabase-js` strictly for authentication while all data reads and mutations go through Express using per-request JWT-scoped Supabase clients so Postgres RLS is enforced on every request.
 
-## Live Links
-
-- **Frontend (Vercel):** https://shehar-bazaar.vercel.app/
-- **Backend API (Render):** `<REPLACE_WITH_RENDER_API_URL>` *(health check: `/api/health`)*
-
-> **Note:** The Express backend runs on Render's free tier and sleeps after inactivity, so the first API request after idle time may take ~30–60 seconds while the container wakes up.
-
 ---
 
 ## Core Features
