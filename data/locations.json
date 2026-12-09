@@ -1,0 +1,162 @@
+{
+  "name": "India",
+  "slug": "india",
+  "states": [
+    {
+      "name": "Madhya Pradesh",
+      "slug": "madhya-pradesh",
+      "cities": [
+        {
+          "name": "Indore",
+          "slug": "indore",
+          "areas": [
+            { "name": "Vijay Nagar", "slug": "vijay-nagar" },
+            { "name": "Palasia", "slug": "palasia" },
+            { "name": "Rajwada", "slug": "rajwada" },
+            { "name": "Bhawarkuan", "slug": "bhawarkuan" },
+            { "name": "Saket", "slug": "saket" }
+          ]
+        },
+        {
+          "name": "Bhopal",
+          "slug": "bhopal",
+          "areas": [
+            { "name": "Arera Colony", "slug": "arera-colony" },
+            { "name": "MP Nagar", "slug": "mp-nagar" },
+            { "name": "Kolar Road", "slug": "kolar-road" },
+            { "name": "Habibganj", "slug": "habibganj" },
+            { "name": "TT Nagar", "slug": "tt-nagar" }
+          ]
+        },
+        {
+          "name": "Ujjain",
+          "slug": "ujjain",
+          "areas": [
+            { "name": "Freeganj", "slug": "freeganj" },
+            { "name": "Nanakheda", "slug": "nanakheda" },
+            { "name": "Rishi Nagar", "slug": "rishi-nagar" },
+            { "name": "Mahakal Marg", "slug": "mahakal-marg" },
+            { "name": "Sethi Nagar", "slug": "sethi-nagar" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Maharashtra",
+      "slug": "maharashtra",
+      "cities": [
+        {
+          "name": "Mumbai",
+          "slug": "mumbai",
+          "areas": [
+            { "name": "Andheri West", "slug": "andheri-west" },
+            { "name": "Bandra West", "slug": "bandra-west" },
+            { "name": "Dadar", "slug": "dadar" },
+            { "name": "Powai", "slug": "powai" },
+            { "name": "Malad West", "slug": "malad-west" }
+          ]
+        },
+        {
+          "name": "Pune",
+          "slug": "pune",
+          "areas": [
+            { "name": "Kothrud", "slug": "kothrud" },
+            { "name": "Hinjewadi", "slug": "hinjewadi" },
+            { "name": "Viman Nagar", "slug": "viman-nagar" },
+            { "name": "Koregaon Park", "slug": "koregaon-park" },
+            { "name": "Wakad", "slug": "wakad" }
+          ]
+        },
+        {
+          "name": "Nagpur",
+          "slug": "nagpur",
+          "areas": [
+            { "name": "Dharampeth", "slug": "dharampeth" },
+            { "name": "Sitabuldi", "slug": "sitabuldi" },
+            { "name": "Sadar", "slug": "sadar" },
+            { "name": "Civil Lines", "slug": "civil-lines" },
+            { "name": "Manish Nagar", "slug": "manish-nagar" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Delhi",
+      "slug": "delhi",
+      "cities": [
+        {
+          "name": "New Delhi",
+          "slug": "new-delhi",
+          "areas": [
+            { "name": "Connaught Place", "slug": "connaught-place" },
+            { "name": "Karol Bagh", "slug": "karol-bagh" },
+            { "name": "Paharganj", "slug": "paharganj" },
+            { "name": "Chanakyapuri", "slug": "chanakyapuri" },
+            { "name": "Rajendra Place", "slug": "rajendra-place" }
+          ]
+        },
+        {
+          "name": "South Delhi",
+          "slug": "south-delhi",
+          "areas": [
+            { "name": "Hauz Khas", "slug": "hauz-khas" },
+            { "name": "Saket", "slug": "saket" },
+            { "name": "Greater Kailash", "slug": "greater-kailash" },
+            { "name": "Lajpat Nagar", "slug": "lajpat-nagar" },
+            { "name": "Malviya Nagar", "slug": "malviya-nagar" }
+          ]
+        },
+        {
+          "name": "North Delhi",
+          "slug": "north-delhi",
+          "areas": [
+            { "name": "Rohini", "slug": "rohini" },
+            { "name": "Pitampura", "slug": "pitampura" },
+            { "name": "Model Town", "slug": "model-town" },
+            { "name": "Civil Lines", "slug": "civil-lines" },
+            { "name": "Kamla Nagar", "slug": "kamla-nagar" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Karnataka",
+      "slug": "karnataka",
+      "cities": [
+        {
+          "name": "Bengaluru",
+          "slug": "bengaluru",
+          "areas": [
+            { "name": "Koramangala", "slug": "koramangala" },
+            { "name": "Indiranagar", "slug": "indiranagar" },
+            { "name": "Whitefield", "slug": "whitefield" },
+            { "name": "Jayanagar", "slug": "jayanagar" },
+            { "name": "HSR Layout", "slug": "hsr-layout" }
+          ]
+        },
+        {
+          "name": "Mysuru",
+          "slug": "mysuru",
+          "areas": [
+            { "name": "Vijayanagar", "slug": "vijayanagar" },
+            { "name": "Gokulam", "slug": "gokulam" },
+            { "name": "Saraswathipuram", "slug": "saraswathipuram" },
+            { "name": "Kuvempunagar", "slug": "kuvempunagar" },
+            { "name": "Jayalakshmipuram", "slug": "jayalakshmipuram" }
+          ]
+        },
+        {
+          "name": "Mangaluru",
+          "slug": "mangaluru",
+          "areas": [
+            { "name": "Kadri", "slug": "kadri" },
+            { "name": "Bejai", "slug": "bejai" },
+            { "name": "Kankanady", "slug": "kankanady" },
+            { "name": "Lalbagh", "slug": "lalbagh" },
+            { "name": "Surathkal", "slug": "surathkal" }
+          ]
+        }
+      ]
+    }
+  ]
+}

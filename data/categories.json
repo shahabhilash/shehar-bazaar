@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Vehicles",
+    "slug": "vehicles",
+    "subcategories": [
+      { "name": "Bikes", "slug": "bikes" },
+      { "name": "Cars", "slug": "cars" }
+    ]
+  },
+  {
+    "name": "Electronics",
+    "slug": "electronics",
+    "subcategories": [
+      { "name": "Mobiles", "slug": "mobiles" },
+      { "name": "Laptops", "slug": "laptops" }
+    ]
+  },
+  {
+    "name": "Real Estate",
+    "slug": "real-estate",
+    "subcategories": [
+      { "name": "For Rent", "slug": "for-rent" },
+      { "name": "For Sale", "slug": "for-sale" }
+    ]
+  },
+  {
+    "name": "Services",
+    "slug": "services",
+    "subcategories": [
+      { "name": "Tutoring", "slug": "tutoring" },
+      { "name": "Repairs", "slug": "repairs" }
+    ]
+  },
+  {
+    "name": "Furniture",
+    "slug": "furniture",
+    "subcategories": [
+      { "name": "Sofas & Beds", "slug": "sofas-beds" },
+      { "name": "Tables & Chairs", "slug": "tables-chairs" }
+    ]
+  },
+  {
+    "name": "Jobs",
+    "slug": "jobs",
+    "subcategories": [
+      { "name": "Full-time", "slug": "full-time" },
+      { "name": "Part-time", "slug": "part-time" }
+    ]
+  }
+]
